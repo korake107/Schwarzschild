@@ -1,0 +1,95 @@
+\chapter{シュワルツシルト計量の接続・曲率成分}\label{app:B}
+
+\begin{prereq}
+\S\ref{sec:ch02:ricci}、\S\ref{sec:ch02:solve}。
+\end{prereq}
+
+座標 $(x^0,x^1,x^2,x^3)=(ct,r,\theta,\phi)$、$f(r)=1-\rs/r$、$f'=\rs/r^2$、$f''=-2\rs/r^3$ とする。シュワルツシルト計量では $\ee^{2\alpha}=\ee^{-2\beta}=f$ なので
+\begin{equation}
+\alpha'=\frac{f'}{2f},\qquad \beta'=-\frac{f'}{2f},\qquad \alpha''=\frac{f''}{2f}-\frac{f'^2}{2f^2}.
+\label{eq:appB:alpha}
+\end{equation}
+
+\section{クリストッフェル記号}
+\eqref{eq:ch02:christoffel} で時間微分を0とし \eqref{eq:appB:alpha} を代入すると、0でない成分は
+\begin{equation}
+\begin{aligned}
+\Gamma^0{}_{01}&=\frac{\rs}{2r(r-\rs)}, & \Gamma^1{}_{00}&=\frac{\rs(r-\rs)}{2r^3}, & \Gamma^1{}_{11}&=-\frac{\rs}{2r(r-\rs)},\\
+\Gamma^1{}_{22}&=-(r-\rs), & \Gamma^1{}_{33}&=-(r-\rs)\sin^2\theta, & \Gamma^2{}_{12}&=\Gamma^3{}_{13}=\frac1r,\\
+\Gamma^2{}_{33}&=-\sin\theta\cos\theta, & \Gamma^3{}_{23}&=\cot\theta .
+\end{aligned}
+\label{eq:appB:christoffel}
+\end{equation}
+\begin{note}
+$\Gamma^0{}_{01}=\alpha'=\frac{f'}{2f}=\frac{\rs/r^2}{2(r-\rs)/r}$。$\Gamma^1{}_{00}=\ee^{2(\alpha-\beta)}\alpha'=f^2\frac{f'}{2f}=\frac{ff'}{2}$。$\Gamma^1{}_{11}=\beta'=-\alpha'$。$\Gamma^1{}_{22}=-r\ee^{-2\beta}=-rf=-(r-\rs)$。
+\end{note}
+
+\section{リーマンテンソル（座標成分）}
+対称性 \eqref{eq:ch01:Rsym} で移り合うものを除いて、0でない成分は次の6つ：
+\begin{equation}
+\begin{aligned}
+R^0{}_{101}&=\frac{\rs}{r^2(r-\rs)}, & R^0{}_{202}&=-\frac{\rs}{2r}, & R^0{}_{303}&=-\frac{\rs}{2r}\sin^2\theta,\\
+R^1{}_{212}&=-\frac{\rs}{2r}, & R^1{}_{313}&=-\frac{\rs}{2r}\sin^2\theta, & R^2{}_{323}&=\frac{\rs}{r}\sin^2\theta .
+\end{aligned}
+\label{eq:appB:riemann}
+\end{equation}
+
+\begin{note}
+\textbf{$R^0{}_{101}$}：\eqref{eq:ch01:riemann} で $\rho=0,\sigma=1,\mu=0,\nu=1$。
+$R^0{}_{101}=\partial_0\Gamma^0{}_{11}-\partial_1\Gamma^0{}_{01}+\Gamma^0{}_{0\lambda}\Gamma^\lambda{}_{11}-\Gamma^0{}_{1\lambda}\Gamma^\lambda{}_{01}$
+$=-\alpha''+\Gamma^0{}_{01}\Gamma^1{}_{11}-\Gamma^0{}_{10}\Gamma^0{}_{01}=-\alpha''+\alpha'\beta'-\alpha'^2=-\alpha''-2\alpha'^2$。
+\eqref{eq:appB:alpha} を代入すると $-\frac{f''}{2f}+\frac{f'^2}{2f^2}-\frac{f'^2}{2f^2}=-\frac{f''}{2f}=\frac{\rs}{r^3f}=\frac{\rs}{r^2(r-\rs)}$。
+\end{note}
+\begin{note}
+\textbf{$R^0{}_{202}$}：$=\partial_0\Gamma^0{}_{22}-\partial_2\Gamma^0{}_{02}+\Gamma^0{}_{0\lambda}\Gamma^\lambda{}_{22}-\Gamma^0{}_{2\lambda}\Gamma^\lambda{}_{02}=\Gamma^0{}_{01}\Gamma^1{}_{22}=\frac{f'}{2f}(-rf)=-\frac{rf'}{2}=-\frac{\rs}{2r}$。
+$R^0{}_{303}$ は同様に $\Gamma^0{}_{01}\Gamma^1{}_{33}$ で、$\sin^2\theta$ 倍。
+\end{note}
+\begin{note}
+\textbf{$R^1{}_{212}$}：$=\partial_1\Gamma^1{}_{22}-\partial_2\Gamma^1{}_{12}+\Gamma^1{}_{1\lambda}\Gamma^\lambda{}_{22}-\Gamma^1{}_{2\lambda}\Gamma^\lambda{}_{12}$
+$=\partial_r(-rf)+\Gamma^1{}_{11}\Gamma^1{}_{22}-\Gamma^1{}_{22}\Gamma^2{}_{12}=-(f+rf')+\frac{f'}{2f}rf+f=-\frac{rf'}{2}=-\frac{\rs}{2r}$。
+$R^1{}_{313}$ も同様に計算すると（$\partial_2$ の項に $\Gamma^1{}_{33}$ の $\theta$ 依存が入らないことに注意）$\sin^2\theta$ 倍になる。
+\end{note}
+\begin{note}
+\textbf{$R^2{}_{323}$}：$=\partial_2\Gamma^2{}_{33}-\partial_3\Gamma^2{}_{23}+\Gamma^2{}_{2\lambda}\Gamma^\lambda{}_{33}-\Gamma^2{}_{3\lambda}\Gamma^\lambda{}_{23}$
+$=-(\cos^2\theta-\sin^2\theta)+\Gamma^2{}_{21}\Gamma^1{}_{33}-\Gamma^2{}_{33}\Gamma^3{}_{23}=-\cos^2\theta+\sin^2\theta-f\sin^2\theta+\cos^2\theta=(1-f)\sin^2\theta$。
+例\ref{ex:sphere}の球面の結果 $\sin^2\theta$ が、$1-f=\rs/r$ 倍に変わっている。
+\end{note}
+\begin{note}
+\textbf{他の成分が0であること}：$t\to-t$, $\phi\to-\phi$ は等長変換で、赤道面上では $\theta\to\pi-\theta$ も等長変換である。ある添字の値（たとえば0）が奇数回現れる成分は、対応する反転で符号を変えるので0。4つの添字がどの値も偶数回現れる組み合わせは、反対称性と合わせると $R_{abab}$ 型だけになる。赤道面で示せば、球対称性によりどこでも成り立つ。
+\end{note}
+
+\section{正規直交基底での成分}
+\eqref{eq:ch03:frame} の基底では $R_{\hb a\hb b\hb c\hb d}=R_{\mu\nu\rho\sigma}e_{\hb a}{}^\mu e_{\hb b}{}^\nu e_{\hb c}{}^\rho e_{\hb d}{}^\sigma$。\eqref{eq:appB:riemann} から
+\begin{equation}
+\begin{aligned}
+R_{\hb t\hb r\hb t\hb r}&=-\frac{\rs}{r^3}, & R_{\hb t\hb\theta\hb t\hb\theta}&=R_{\hb t\hb\phi\hb t\hb\phi}=\frac{\rs}{2r^3},\\
+R_{\hb\theta\hb\phi\hb\theta\hb\phi}&=\frac{\rs}{r^3}, & R_{\hb r\hb\theta\hb r\hb\theta}&=R_{\hb r\hb\phi\hb r\hb\phi}=-\frac{\rs}{2r^3}.
+\end{aligned}
+\label{eq:appB:frame}
+\end{equation}
+これが本文の \eqref{eq:ch03:riemann-frame} である。
+\begin{note}
+$R_{\hb t\hb r\hb t\hb r}=R_{0101}\cdot\frac1f\cdot f=g_{00}R^0{}_{101}=-f\cdot\frac{\rs}{r^3f}=-\frac{\rs}{r^3}$。
+$R_{\hb t\hb\theta\hb t\hb\theta}=\frac{1}{fr^2}g_{00}R^0{}_{202}=\frac{1}{fr^2}(-f)(-\frac{\rs}{2r})=\frac{\rs}{2r^3}$。
+$R_{\hb r\hb\theta\hb r\hb\theta}=\frac{f}{r^2}g_{11}R^1{}_{212}=\frac{f}{r^2}\cdot\frac1f\cdot(-\frac{\rs}{2r})=-\frac{\rs}{2r^3}$。
+$R_{\hb\theta\hb\phi\hb\theta\hb\phi}=\frac{1}{r^4\sin^2\theta}g_{22}R^2{}_{323}=\frac{r^2}{r^4\sin^2\theta}\cdot\frac{\rs}{r}\sin^2\theta=\frac{\rs}{r^3}$。
+\end{note}
+
+\section{検算：リッチテンソルが0になること}
+正規直交基底では $R_{\hb b\hb d}=\sum_{\hb a}\eta^{aa}R_{\hb a\hb b\hb a\hb d}$。たとえば
+\[
+R_{\hb t\hb t}=R_{\hb r\hb t\hb r\hb t}+R_{\hb\theta\hb t\hb\theta\hb t}+R_{\hb\phi\hb t\hb\phi\hb t}=-\frac{\rs}{r^3}+2\cdot\frac{\rs}{2r^3}=0,
+\]
+\[
+R_{\hb r\hb r}=-R_{\hb t\hb r\hb t\hb r}+2R_{\hb\theta\hb r\hb\theta\hb r}=\frac{\rs}{r^3}-\frac{\rs}{r^3}=0,\qquad
+R_{\hb\theta\hb\theta}=-\frac{\rs}{2r^3}-\frac{\rs}{2r^3}+\frac{\rs}{r^3}=0 .
+\]
+真空の方程式 \eqref{eq:ch01:vacuum} が確かに満たされている。
+
+\section{クレッチマン・スカラー}
+$K=R_{\hb a\hb b\hb c\hb d}R^{\hb a\hb b\hb c\hb d}$ で、0でないのは $R_{\hb a\hb b\hb a\hb b}$ 型（$a<b$ の6組）だけである。各組は和の中に $(abab),(baba),(abba),(baab)$ の4回現れ、添字の上げ下げの符号 $(\eta_{aa}\eta_{bb})^2=1$ は効かないので
+\begin{equation}
+K=4\sum_{a<b}\left(R_{\hb a\hb b\hb a\hb b}\right)^2
+=4\cdot\frac{\rs^2}{r^6}\left[1+\frac14+\frac14+\frac14+\frac14+1\right]=\frac{12\,\rs^2}{r^6}.
+\label{eq:appB:kretschmann}
+\end{equation}

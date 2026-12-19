@@ -1,0 +1,333 @@
+\chapter{シュワルツシルト時空の物理}\label{ch:ch03}
+
+\begin{prereq}
+\S\ref{sec:ch02:solve}、\S\ref{sec:ch02:newton}。部分的に：\S\ref{sec:ch01:curvature}と付録\ref{app:B}（\S\ref{sec:ch03:tidal}）。
+\end{prereq}
+
+この章では、シュワルツシルト計量
+\[
+\diff s^2=-f(r)\,c^2\diff t^2+\frac{\diff r^2}{f(r)}+r^2\diff\Omega^2,\qquad f(r)=1-\frac{\rs}{r}
+\]
+（\eqref{eq:ch02:schwarzschild}, \eqref{eq:ch02:f}）の各成分が何を意味するのかを、時計・光・物差し・潮汐力の4つの観点から調べる。
+
+この章では\textbf{つねに $r>\rs$ の領域だけを考える}。また星の場合は $r>R_\star$ に限る（仮定\ref{asm:schw}(S1)）。
+
+%================================================
+\section{重力による時間の遅れ}\label{sec:ch03:timedilation}
+%================================================
+
+\subsection{静止観測者}
+$r,\theta,\phi$ が一定の世界線をもつ観測者を\term{静止観測者}{static observer}と呼ぶ。その固有時間は \eqref{eq:ch01:propertime} から
+\begin{equation}
+\boxed{\;\diff\tau=\sqrt{f(r)}\,\diff t=\sqrt{1-\frac{\rs}{r}}\,\diff t\;} \label{eq:ch03:dtau}
+\end{equation}
+である。時計仮説（仮定\ref{asm:clock}）により、静止観測者の時計はこの $\tau$ を刻む。
+\begin{itemize}
+  \item $r\to\infty$ で $\diff\tau\to\diff t$。つまり座標時間 $t$ は\textbf{無限遠にいる静止観測者の固有時間}である（仮定\ref{asm:schw}(S4) による規格化）。
+  \item 有限の $r$ では $\diff\tau<\diff t$：重力源に近い時計ほど、$t$ に比べてゆっくり進む。
+  \item 静止観測者の世界線が時間的であるためには $f(r)>0$、すなわち $r>\rs$ が必要。$r\le\rs$ には静止観測者は存在しえない。
+\end{itemize}
+
+ただし、\eqref{eq:ch03:dtau} は「$t$ に比べて遅い」と言っているだけで、$t$ は座標にすぎない。離れた2つの時計の進み方を物理的に比べるには、両者の間で信号をやりとりする手続きが必要である。それが次節の重力赤方偏移で、\eqref{eq:ch03:dtau} の意味はそこで確定する（\eqref{eq:ch03:redshift}）。
+
+\subsection{静止し続けるのに必要な加速度}
+静止観測者は測地線上にいない（自由落下していない）。その場にとどまるにはロケットの推力などで加速し続ける必要があり、その大きさ（観測者自身が加速度計で測る値）は
+\begin{equation}
+a(r)=\frac{GM}{r^2}\frac{1}{\sqrt{1-\rs/r}} \label{eq:ch03:static-acc}
+\end{equation}
+である。$r\gg\rs$ ではニュートンの重力加速度 $GM/r^2$ に一致し、$r\to\rs$ で発散する。$r=\rs$ に静止観測者がいられないことの別の表現であり、第7章の表面重力はこの量から定義する。
+\begin{note}
+4元加速度は $a^\mu=Du^\mu/\diff\tau=\dot u^\mu+\Gamma^\mu{}_{\nu\lambda}u^\nu u^\lambda$（\eqref{eq:ch01:Ddlambda}）。静止観測者では $u^\mu=(u^0,0,0,0)$、$u^0=c/\sqrt f$（\eqref{eq:ch01:unorm} より $-f(u^0)^2=-c^2$）、$\dot u^\mu=0$。よって $a^1=\Gamma^1{}_{00}(u^0)^2$。$\Gamma^1{}_{00}=\ee^{2(\alpha-\beta)}\alpha'=f^2\cdot\frac{f'}{2f}=\frac12ff'$ なので $a^1=\frac12ff'\cdot\frac{c^2}{f}=\frac{c^2f'}{2}=\frac{c^2\rs}{2r^2}=\frac{GM}{r^2}$。他の成分は $\Gamma^\mu{}_{00}=0$（$\mu\neq1$）で0。大きさは $a=\sqrt{g_{11}(a^1)^2}=a^1/\sqrt f$。
+\end{note}
+
+\subsection{例：GPS 衛星の時計}
+\begin{myassm}{GPS の見積もりでの近似}{gps}
+地球を質量 $M_\oplus$ の球対称な物体とし、その外側をシュワルツシルト時空で近似する。地上の時計は $r=R_\oplus$ の静止観測者とみなす（地球の自転による速度 $\lesssim465\,\mathrm{m/s}$ の効果、扁平さ、他の天体の影響は無視）。衛星は半径 $r_{\mathrm{GPS}}$ の円軌道を回る。場は弱い（$\rs/r\sim10^{-9}$）ので $\rs/r$ と $v^2/c^2$ の1次まで残す。
+\end{myassm}
+円軌道上の時計の固有時間は、計量に $\diff r=0$, $\theta=\pi/2$, $\diff\phi=\Omega\diff t$ を代入して
+\begin{equation}
+\dv{\tau}{t}=\sqrt{1-\frac{\rs}{r}-\frac{v^2}{c^2}}\simeq1-\frac{GM}{rc^2}-\frac{v^2}{2c^2},\qquad v=r\Omega .
+\label{eq:ch03:orbit-clock}
+\end{equation}
+第2項が重力による遅れ、第3項が特殊相対論的な（速度による）遅れである。地上の時計との差は1日あたり
+\begin{equation}
+\frac{\Delta\tau_{\mathrm{GPS}}-\Delta\tau_\oplus}{\Delta t}\times(1\,\text{日})
+\simeq\underbrace{+45.7\,\mu\mathrm{s}}_{\text{重力}}\ \underbrace{-7.2\,\mu\mathrm{s}}_{\text{速度}}\;=\;+38.5\,\mu\mathrm{s}
+\end{equation}
+で、衛星の時計の方が進む~\cite{ashby2003}。光速を掛けると1日に約 $11\,\mathrm{km}$ の測位誤差に相当するので、実際の GPS ではこの補正が入っている。
+\begin{note}
+\eqref{eq:ch03:orbit-clock}：$c^2\diff\tau^2=fc^2\diff t^2-r^2\diff\phi^2=(fc^2-r^2\Omega^2)\diff t^2$。$\sqrt{1-x}\simeq1-x/2$ を使う。
+\textbf{数値}：$GM_\oplus/c^2=4.435\times10^{-3}\,\mathrm{m}$、$R_\oplus=6.371\times10^6\,\mathrm{m}$、$r_{\mathrm{GPS}}=2.656\times10^7\,\mathrm{m}$。
+重力項：$\frac{GM}{c^2}(\frac{1}{R_\oplus}-\frac{1}{r_{\mathrm{GPS}}})=4.435\times10^{-3}\times(1.570-0.377)\times10^{-7}=5.29\times10^{-10}$、$\times86400\,\mathrm{s}=45.7\,\mu\mathrm{s}$。
+速度項：円軌道では $v^2=GM/r$（\eqref{eq:ch02:kepler}）なので $\frac{v^2}{2c^2}=\frac{GM}{2c^2r_{\mathrm{GPS}}}=8.35\times10^{-11}$、$\times86400\,\mathrm{s}=7.2\,\mu\mathrm{s}$。
+地上の時計の自転速度による寄与は $\frac{(465)^2}{2c^2}\times86400\,\mathrm{s}\approx0.1\,\mu\mathrm{s}$ で、上の精度では無視できる。
+\end{note}
+
+%================================================
+\section{重力赤方偏移}\label{sec:ch03:redshift}
+%================================================
+
+\begin{myassm}{赤方偏移の設定}{redshift}
+\begin{enumerate}[label=(R\arabic*)]
+  \item 光源は $r_{\mathrm E}$ に、受信者は $r_{\mathrm O}$ に静止している（ともに静止観測者）。
+  \item 幾何光学近似：光の波面（たとえば各波の山）はヌル測地線に沿って進む（仮定\ref{asm:geodesic}）。
+  \item 振動数は、各観測者が自分の時計（固有時間、仮定\ref{asm:clock}）で測った波の山の間隔の逆数である。
+\end{enumerate}
+\end{myassm}
+
+\subsection{導出}
+シュワルツシルト計量の成分は $t$ によらない。したがって $x^\mu(\lambda)=(ct(\lambda),r(\lambda),\theta(\lambda),\phi(\lambda))$ がヌル測地線なら、$t$ だけを一定量ずらした $(c(t(\lambda)+\Delta t),r(\lambda),\theta(\lambda),\phi(\lambda))$ もヌル測地線である（図\ref{fig:ch03:redshift}）。
+
+光源が座標時間 $t_{\mathrm E}$ と $t_{\mathrm E}+\Delta t$ に2つの山を送り出すと、それらは受信者に $t_{\mathrm O}$ と $t_{\mathrm O}+\Delta t$ に届く。座標時間の間隔 $\Delta t$ は両端で同じだが、固有時間の間隔は \eqref{eq:ch03:dtau} により
+\[
+\Delta\tau_{\mathrm E}=\sqrt{f(r_{\mathrm E})}\,\Delta t,\qquad \Delta\tau_{\mathrm O}=\sqrt{f(r_{\mathrm O})}\,\Delta t
+\]
+となる。(R3) より $\nu\propto1/\Delta\tau$ なので
+\begin{equation}
+\boxed{\;\frac{\nu_{\mathrm O}}{\nu_{\mathrm E}}=\sqrt{\frac{f(r_{\mathrm E})}{f(r_{\mathrm O})}}=\sqrt{\frac{1-\rs/r_{\mathrm E}}{1-\rs/r_{\mathrm O}}}\;} \label{eq:ch03:redshift}
+\end{equation}
+を得る。$r_{\mathrm E}<r_{\mathrm O}$（下から上へ送る）なら $\nu_{\mathrm O}<\nu_{\mathrm E}$：光は赤い方へずれる。逆に上から下へ送れば青方偏移する。
+\begin{note}
+\textbf{ずらしたものも測地線であること}：測地線方程式 \eqref{eq:ch01:geodesic-affine} とヌル条件 $g_{\mu\nu}\dot x^\mu\dot x^\nu=0$ には $\Gamma(x)$ と $g(x)$ が現れるが、どちらも $t$ を含まない。$t\to t+\Delta t$ で $\dot x^\mu$ も変わらないので、方程式はそのまま満たされる。
+（第4章では、この対称性を Killing ベクトル $\partial_t$ として扱い、保存量 $E=-g_{\mu\nu}(\partial_t)^\mu p^\nu$ から同じ結果を導く。）
+\end{note}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % 軸
+  \draw[->] (0.6,0)--(7,0) node[right]{$r$};
+  \draw[->] (0.6,0)--(0.6,5.6) node[above]{$ct$};
+  % 静止観測者の世界線
+  \draw[very thick,red!70!black] (1.5,0)--(1.5,5.3) node[above]{光源 $r_{\mathrm E}$};
+  \draw[very thick,blue!70!black] (5.5,0)--(5.5,5.3) node[above]{受信者 $r_{\mathrm O}$};
+  % ヌル測地線（外向き）: ct = r + rs ln(r/rs-1)、rs=1 単位を横 1cm として描く
+  \draw[thick,orange!90!black,domain=1.5:5.5,samples=60]
+     plot (\x,{0.45*((\x+ln(\x-1))-(1.5+ln(0.5)))+0.4});
+  \draw[thick,orange!90!black,domain=1.5:5.5,samples=60]
+     plot (\x,{0.45*((\x+ln(\x-1))-(1.5+ln(0.5)))+1.6});
+  % Δt の表示
+  \draw[<->] (1.25,0.4)--(1.25,1.6) node[midway,left]{$c\Delta t$};
+  \draw[<->] (5.8,{0.45*(5.5+ln(4.5)-1.5-ln(0.5))+0.4})--(5.8,{0.45*(5.5+ln(4.5)-1.5-ln(0.5))+1.6}) node[midway,right]{$c\Delta t$};
+  \fill[red!70!black] (1.5,0.4) circle (1.5pt) (1.5,1.6) circle (1.5pt);
+  \fill[blue!70!black] (5.5,{0.45*(5.5+ln(4.5)-1.5-ln(0.5))+0.4}) circle (1.5pt) (5.5,{0.45*(5.5+ln(4.5)-1.5-ln(0.5))+1.6}) circle (1.5pt);
+  \node[orange!90!black,align=center] at (3.4,3.7) {光の山\\（ヌル測地線）};
+\end{tikzpicture}
+\caption{$(ct,r)$ 図での重力赤方偏移。2本の光線は $t$ 方向に平行移動しただけで同じ形なので、座標時間の間隔 $\Delta t$ は光源と受信者で等しい。しかし固有時間の間隔は $\sqrt{f(r)}\,\Delta t$ で異なる。}
+\label{fig:ch03:redshift}
+\end{figure}
+
+\subsection{時間の遅れとの関係}
+\eqref{eq:ch03:redshift} は\S\ref{sec:ch03:timedilation}の「時計の遅れ」の操作的な意味を与える。下の観測者（$r_{\mathrm E}$）が自分の時計の1秒ごとに信号を送ると、上の観測者（$r_{\mathrm O}$）はそれを自分の時計で $\sqrt{f(r_{\mathrm O})/f(r_{\mathrm E})}>1$ 秒ごとに受けとる。つまり下の時計は上から見て遅れている。これは信号の伝わり方（時間がかかること）とは無関係で、何度くりかえしても同じ比が得られる。
+
+\subsection{赤方偏移パラメータと弱い場の極限}
+赤方偏移パラメータ $z\equiv\lambda_{\mathrm O}/\lambda_{\mathrm E}-1=\nu_{\mathrm E}/\nu_{\mathrm O}-1$ は
+\begin{equation}
+1+z=\sqrt{\frac{1-\rs/r_{\mathrm O}}{1-\rs/r_{\mathrm E}}}\ \xrightarrow{\ r_{\mathrm O}\to\infty\ }\ \frac{1}{\sqrt{1-\rs/r_{\mathrm E}}}.
+\label{eq:ch03:z}
+\end{equation}
+光源が $r_{\mathrm E}\to\rs$ に近づくと $z\to\infty$ になる（無限大赤方偏移）。
+
+弱い場（$\rs/r_{\mathrm E},\rs/r_{\mathrm O}\ll1$）では
+\begin{equation}
+z\simeq\frac{GM}{c^2}\left(\frac{1}{r_{\mathrm E}}-\frac{1}{r_{\mathrm O}}\right)=\frac{\Phi(r_{\mathrm O})-\Phi(r_{\mathrm E})}{c^2}
+\label{eq:ch03:z-weak}
+\end{equation}
+となり、ポテンシャルの差だけで決まる。
+\begin{note}
+$1+z=(1-\rs/r_{\mathrm O})^{1/2}(1-\rs/r_{\mathrm E})^{-1/2}\simeq(1-\frac{\rs}{2r_{\mathrm O}})(1+\frac{\rs}{2r_{\mathrm E}})\simeq1+\frac{\rs}{2}(\frac1{r_{\mathrm E}}-\frac1{r_{\mathrm O}})$。$\rs/2=GM/c^2$。
+\end{note}
+
+\begin{myex}{パウンド＝レブカの実験と太陽}{pound-rebka}
+\textbf{地上}：高さ $h\ll R_\oplus$ の塔の下から上へ光を送ると、\eqref{eq:ch03:z-weak} で $\frac{1}{R}-\frac{1}{R+h}\simeq\frac{h}{R^2}$ として
+\[
+z\simeq\frac{gh}{c^2},\qquad g=\frac{GM_\oplus}{R_\oplus^2}.
+\]
+$h=22.5\,\mathrm{m}$ では $z\simeq9.81\times22.5/(8.99\times10^{16})=2.46\times10^{-15}$。パウンドとレブカはメスバウアー効果を使ってこの値を約10\%の精度で確かめた~\cite{pound1960}。\\
+\textbf{太陽表面から地球へ}：$z\simeq G\Msun/(c^2R_\odot)=1.477\,\mathrm{km}/6.96\times10^5\,\mathrm{km}=2.1\times10^{-6}$。
+\end{myex}
+
+%================================================
+\section{空間的距離と面積半径}\label{sec:ch03:distance}
+%================================================
+
+\subsection{空間の計量}
+計量は静的なので、$t$ 一定の超曲面（「ある瞬間の空間」）が座標によらない意味をもつ。そこでの線素は
+\begin{equation}
+\diff l^2=\frac{\diff r^2}{1-\rs/r}+r^2\diff\Omega^2 . \label{eq:ch03:spatial}
+\end{equation}
+\begin{myassm}{距離の測り方}{distance}
+2つの静止観測者の間の距離とは、同じ $t$ 一定面上で、その間に静止観測者が並べた（十分短い）物差しの長さを足し上げたもの、すなわち \eqref{eq:ch03:spatial} で測った長さである。
+\end{myassm}
+
+\subsection{動径方向の固有距離}
+$\theta,\phi$ を固定し、$r_1$ から $r_2$（$\rs\le r_1<r_2$）までの固有距離は
+\begin{equation}
+L(r_1,r_2)=\int_{r_1}^{r_2}\frac{\diff r}{\sqrt{1-\rs/r}}
+=\Big[\sqrt{r(r-\rs)}+\rs\ln\left(\sqrt r+\sqrt{r-\rs}\right)\Big]_{r_1}^{r_2}
+\label{eq:ch03:radial-distance}
+\end{equation}
+で、つねに $L>r_2-r_1$ である。遠方（$r_1,r_2\gg\rs$）では
+\begin{equation}
+L\simeq(r_2-r_1)+\frac{\rs}{2}\ln\frac{r_2}{r_1}. \label{eq:ch03:distance-far}
+\end{equation}
+\begin{note}
+\textbf{原始関数の確認}：$F(r)=\sqrt{r^2-r\rs}+\rs\ln(\sqrt r+\sqrt{r-\rs})$ を微分すると、第1項は $\frac{2r-\rs}{2\sqrt{r(r-\rs)}}$、第2項は $\rs\cdot\frac{\frac{1}{2\sqrt r}+\frac{1}{2\sqrt{r-\rs}}}{\sqrt r+\sqrt{r-\rs}}=\rs\cdot\frac{\sqrt{r-\rs}+\sqrt r}{2\sqrt r\sqrt{r-\rs}\,(\sqrt r+\sqrt{r-\rs})}=\frac{\rs}{2\sqrt{r(r-\rs)}}$。和は $\frac{r}{\sqrt{r(r-\rs)}}=\frac{1}{\sqrt{1-\rs/r}}$。
+\textbf{遠方の展開}：$\sqrt{r(r-\rs)}=r\sqrt{1-\rs/r}\simeq r-\frac{\rs}{2}$、$\rs\ln(\sqrt r+\sqrt{r-\rs})\simeq\rs\ln(2\sqrt r)=\rs\ln2+\frac{\rs}{2}\ln r$（$\mathcal O(\rs^2/r)$ を落とした）。差をとると定数が消えて \eqref{eq:ch03:distance-far}。
+\textbf{例}：$r_1=\rs$, $r_2=2\rs$ では $F(2\rs)-F(\rs)=\sqrt2\,\rs+\rs\ln(\sqrt2+1)=(1.414+0.881)\rs=2.30\,\rs$。座標の差 $\rs$ の2倍以上。
+\end{note}
+
+一方、半径 $r$ の球面の面積は $4\pi r^2$、赤道の円周は $2\pi r$ で、これが $r$ の定義（\eqref{eq:ch02:areal}）である。したがって「円周$/2\pi$」と「中心へ向かう方向の距離」が一致しない。これが $t$ 一定の空間が曲がっていることの表れである。同様に、半径 $r_1$ と $r_2$ の球面の間の固有体積 $\int4\pi r^2\diff r/\sqrt{f}$ もユークリッド空間の値より大きい。
+
+\subsection{埋め込み図}
+空間の曲がり方を目で見るために、赤道面 $\theta=\pi/2$ の2次元の計量
+\[
+\diff l^2=\frac{\diff r^2}{1-\rs/r}+r^2\diff\phi^2
+\]
+を、3次元ユークリッド空間の回転面 $z=z(r)$（円柱座標 $(r,\phi,z)$）として実現する。回転面上の線素 $\diff z^2+\diff r^2+r^2\diff\phi^2$ と比べて
+\begin{equation}
+z(r)=2\sqrt{\rs(r-\rs)}\qquad\Longleftrightarrow\qquad r=\rs+\frac{z^2}{4\rs}
+\label{eq:ch03:flamm}
+\end{equation}
+を得る。これは放物線を回転した面（\term{フラムの放物面}{Flamm's paraboloid}）である（図\ref{fig:ch03:flamm}）。
+\begin{note}
+$\diff z^2+\diff r^2=(z'^2+1)\diff r^2$ が $\diff r^2/(1-\rs/r)$ に等しいので $z'^2=\frac{1}{1-\rs/r}-1=\frac{\rs}{r-\rs}$。$z(\rs)=0$ として積分：$z=\int_{\rs}^r\sqrt{\frac{\rs}{r'-\rs}}\diff r'=2\sqrt{\rs(r-\rs)}$。
+\end{note}
+注意：埋め込みに使った3つ目の方向 $z$ には物理的な意味はない。意味があるのは面の\textbf{内在的}な幾何（面上の距離と角度）だけである。また、これは $t$ 一定の面の形であって、粒子の運動を「坂を転がる」ように表す図ではない（粒子の運動は時間の曲がりも含めて第4章の有効ポテンシャルで扱う）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7cm,view={25}{20},axis lines=none,clip=false]
+  \foreach \rr in {1.25,1.5,2,2.5,3,3.5,4,4.5,5}{
+    \addplot3[blue!60!black,thin,samples=72,samples y=1,domain=0:360]
+      ({\rr*cos(x)},{\rr*sin(x)},{2*sqrt(\rr-1)});
+  }
+  \foreach \ph in {0,20,...,340}{
+    \addplot3[blue!60!black,thin,samples=40,samples y=1,domain=1:5]
+      ({x*cos(\ph)},{x*sin(\ph)},{2*sqrt(x-1)});
+  }
+  \addplot3[very thick,red,samples=72,samples y=1,domain=0:360]
+    ({cos(x)},{sin(x)},{0});
+  \node[red] at (axis cs:0,0,-0.7) {$r=\rs$};
+  \node[anchor=west] at (axis cs:5.1,0,4) {$r=5\rs$};
+\end{axis}
+\end{tikzpicture}
+\caption{フラムの放物面（$\rs=1$ の単位、$\rs\le r\le5\rs$）。$t$ 一定・赤道面の幾何を3次元空間に埋め込んだもの。円周は $2\pi r$ だが、隣り合う円の間の動径方向の距離は $\diff r$ より長い。$r=\rs$ の円（赤）で面は鉛直になる。}
+\label{fig:ch03:flamm}
+\end{figure}
+
+%================================================
+\section{曲率不変量と潮汐力}\label{sec:ch03:tidal}
+%================================================
+
+\subsection{曲率不変量}
+計量の成分は座標の選び方で変わるので、$r=\rs$ で $g_{rr}$ が発散することだけでは、そこで時空が本当に「おかしい」のかは分からない。座標によらない量として、曲率テンソルから作ったスカラーを調べる。真空なので $R_{\mu\nu}=0$、したがって $R=0$, $R_{\mu\nu}R^{\mu\nu}=0$ であり、最も簡単で非自明なものは\term{クレッチマン・スカラー}{Kretschmann scalar}である：
+\begin{equation}
+\boxed{\;K\equiv R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=\frac{12\,\rs^2}{r^6}=\frac{48\,G^2M^2}{c^4r^6}\;} \label{eq:ch03:kretschmann}
+\end{equation}
+（導出は付録\ref{app:B}、\eqref{eq:appB:kretschmann}）。
+\begin{itemize}
+  \item $r=\rs$ では $K=12/\rs^4$ で有限。少なくともこの不変量からは、$r=\rs$ に曲率の特異性は見えない。$r=\rs$ が座標の選び方の問題（座標特異点）であることは第6章で示す。
+  \item $r\to0$ では $K\to\infty$。これはどの座標でも消せない本物の特異点（曲率特異点）である。
+\end{itemize}
+
+\subsection{正規直交基底でのリーマンテンソル}
+静止観測者の正規直交基底
+\begin{equation}
+e_{\hb t}=\frac{1}{\sqrt f}\partial_0,\qquad e_{\hb r}=\sqrt f\,\partial_r,\qquad e_{\hb\theta}=\frac1r\partial_\theta,\qquad e_{\hb\phi}=\frac{1}{r\sin\theta}\partial_\phi
+\label{eq:ch03:frame}
+\end{equation}
+（$g(e_{\hb a},e_{\hb b})=\eta_{ab}$）でのリーマンテンソルの $0$ でない成分は、対称性 \eqref{eq:ch01:Rsym} で移り合うものを除いて
+\begin{equation}
+\begin{aligned}
+R_{\hb t\hb r\hb t\hb r}&=-\frac{\rs}{r^3}, & R_{\hb t\hb\theta\hb t\hb\theta}&=R_{\hb t\hb\phi\hb t\hb\phi}=\frac{\rs}{2r^3},\\
+R_{\hb\theta\hb\phi\hb\theta\hb\phi}&=\frac{\rs}{r^3}, & R_{\hb r\hb\theta\hb r\hb\theta}&=R_{\hb r\hb\phi\hb r\hb\phi}=-\frac{\rs}{2r^3}
+\end{aligned}
+\label{eq:ch03:riemann-frame}
+\end{equation}
+である（付録\ref{app:B}）。どれも $\rs/r^3=2GM/(c^2r^3)$ の程度で、$r=\rs$ でも有限である。
+
+\subsection{測地線偏差の方程式}
+潮汐力は、近くを自由落下する2つの粒子の相対加速度として現れる。
+\begin{myassm}{潮汐力の設定}{tidal}
+\begin{enumerate}[label=(T\arabic*)]
+  \item 2つの粒子はともに自由落下する（測地線上を動く、仮定\ref{asm:geodesic}）。
+  \item 両者の間隔 $\xi^\mu$ は曲率の変化の尺度（ここでは $r$）に比べて十分小さく、$\xi$ の1次まで考える。
+\end{enumerate}
+\end{myassm}
+基準となる測地線 $x^\mu(\tau)$（4元速度 $u^\mu$）と、そのすぐ隣の測地線 $x^\mu(\tau)+\xi^\mu(\tau)$ を考えると、$\xi$ は
+\begin{equation}
+\boxed{\;\frac{D^2\xi^\mu}{\diff\tau^2}=R^\mu{}_{\nu\rho\sigma}\,u^\nu u^\rho\,\xi^\sigma\;}
+\label{eq:ch03:deviation}
+\end{equation}
+に従う（\term{測地線偏差の方程式}{geodesic deviation equation}）。$D/\diff\tau$ は \eqref{eq:ch01:Ddlambda} の曲線に沿った共変微分。平坦な時空では右辺が0で、自由粒子の間隔は一定速度でしか変わらない。曲率があるとき、そのときに限り相対加速度が生じる。
+\begin{note}
+\textbf{座標での差}：2本の測地線の方程式 \eqref{eq:ch01:geodesic} の差をとり $\xi$ の1次まで残すと（$u$ は $\diff x/\diff\tau$、ドットは $\tau$ 微分）
+\[
+\ddot\xi^\mu=-2\Gamma^\mu{}_{\alpha\beta}u^\alpha\dot\xi^\beta-\partial_\lambda\Gamma^\mu{}_{\alpha\beta}\,\xi^\lambda u^\alpha u^\beta .
+\]
+\textbf{共変微分に直す}：$D\xi^\mu/\diff\tau=\dot\xi^\mu+\Gamma^\mu{}_{\alpha\beta}u^\alpha\xi^\beta$ をもう一度微分すると
+\[
+\frac{D^2\xi^\mu}{\diff\tau^2}=\ddot\xi^\mu+\partial_\lambda\Gamma^\mu{}_{\alpha\beta}u^\lambda u^\alpha\xi^\beta+\Gamma^\mu{}_{\alpha\beta}\dot u^\alpha\xi^\beta+\Gamma^\mu{}_{\alpha\beta}u^\alpha\dot\xi^\beta
++\Gamma^\mu{}_{\nu\lambda}u^\nu\dot\xi^\lambda+\Gamma^\mu{}_{\nu\lambda}\Gamma^\lambda{}_{\alpha\beta}u^\nu u^\alpha\xi^\beta .
+\]
+ここに上の $\ddot\xi^\mu$ と $\dot u^\alpha=-\Gamma^\alpha{}_{\rho\sigma}u^\rho u^\sigma$ を代入する。$\dot\xi$ を含む3項は $-2+1+1=0$ で消える。残りの4項を $(\cdots)u^\nu u^\rho\xi^\sigma$ の形に添字を付け替えると
+\[
+\left[\partial_\rho\Gamma^\mu{}_{\sigma\nu}-\partial_\sigma\Gamma^\mu{}_{\rho\nu}+\Gamma^\mu{}_{\rho\lambda}\Gamma^\lambda{}_{\sigma\nu}-\Gamma^\mu{}_{\sigma\lambda}\Gamma^\lambda{}_{\rho\nu}\right]u^\nu u^\rho\xi^\sigma
+\]
+となり、括弧は \eqref{eq:ch01:riemann} の $R^\mu{}_{\nu\rho\sigma}$ そのものである（$\Gamma$ の下の添字の対称性を使った）。
+\end{note}
+
+\subsection{シュワルツシルト時空の潮汐力}
+動径方向に自由落下する観測者が、自分の正規直交基底で周りの粒子の相対加速度を測るとする。瞬間的に静止している（$u=c\,e_{\hb t}$）場合、\eqref{eq:ch03:deviation} の空間成分は $\ddot\xi^{\hb i}=c^2R^{\hb i}{}_{\hb t\hb t\hb j}\xi^{\hb j}$ で、\eqref{eq:ch03:riemann-frame} から
+\begin{equation}
+\boxed{\;\ddot\xi^{\hb r}=+\frac{2GM}{r^3}\,\xi^{\hb r},\qquad
+\ddot\xi^{\hb\theta}=-\frac{GM}{r^3}\,\xi^{\hb\theta},\qquad
+\ddot\xi^{\hb\phi}=-\frac{GM}{r^3}\,\xi^{\hb\phi}\;}
+\label{eq:ch03:tidal}
+\end{equation}
+を得る。動径方向には引き伸ばされ、横方向には押し縮められる（図\ref{fig:ch03:tidal}）。
+\begin{note}
+\textbf{成分}：$R^{\hb r}{}_{\hb t\hb t\hb r}=R_{\hb r\hb t\hb t\hb r}=-R_{\hb r\hb t\hb r\hb t}=-R_{\hb t\hb r\hb t\hb r}=+\rs/r^3$（空間の添字の上げ下げは $\eta_{rr}=+1$ で符号を変えない。2番目の等号は後ろの組の反対称性、3番目は両方の組の反対称性）。よって $\ddot\xi^{\hb r}=c^2\rs/r^3\,\xi^{\hb r}=2GM/r^3\,\xi^{\hb r}$。同様に $R^{\hb\theta}{}_{\hb t\hb t\hb\theta}=-R_{\hb t\hb\theta\hb t\hb\theta}=-\rs/(2r^3)$。$\hb i\neq\hb j$ の成分（$R^{\hb r}{}_{\hb t\hb t\hb\theta}$ など）は0。
+\textbf{落下速度によらないこと}：観測者が速さ $v$ で動径方向に落下しているとき、その基底は静止観測者の基底を $\hb t\hb r$ 面でブーストしたもの $e_{\hb t'}=\gamma(e_{\hb t}+\beta e_{\hb r})$, $e_{\hb r'}=\gamma(e_{\hb r}+\beta e_{\hb t})$ である。$R_{\hb t'\hb r'\hb t'\hb r'}=\gamma^4(1-\beta^2)^2R_{\hb t\hb r\hb t\hb r}=R_{\hb t\hb r\hb t\hb r}$。$R_{\hb t'\hb\theta\hb t'\hb\theta}=\gamma^2(R_{\hb t\hb\theta\hb t\hb\theta}+\beta^2R_{\hb r\hb\theta\hb r\hb\theta})=\gamma^2(1-\beta^2)\frac{\rs}{2r^3}=\frac{\rs}{2r^3}$（交差項 $R_{\hb t\hb\theta\hb r\hb\theta}=0$）。よって \eqref{eq:ch03:tidal} は落下速度によらない。
+\textbf{ニュートン力学との比較}：ニュートンの潮汐テンソルは $-\partial_i\partial_j\Phi=\frac{GM}{r^3}(3n_in_j-\delta_{ij})$（$\bm n$ は動径方向の単位ベクトル）で、動径方向に $+2GM/r^3$、横方向に $-GM/r^3$。\eqref{eq:ch03:tidal} はこれと（この基底で）厳密に同じ形をしている。
+\end{note}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \fill[black] (-4.2,0) circle (0.35);
+  \node at (-4.2,-0.7) {$M$};
+  \draw[dashed,gray] (0,0) circle (1.2);
+  \draw[thick,blue!70!black] (0,0) ellipse (1.7 and 0.85);
+  \foreach \a in {0,30,...,330}{
+    \fill (\a:1.2) circle (1.3pt);
+  }
+  \draw[->,thick,red!70!black] (1.25,0)--(2.2,0);
+  \draw[->,thick,red!70!black] (-1.25,0)--(-2.2,0);
+  \draw[->,thick,red!70!black] (0,1.25)--(0,0.75);
+  \draw[->,thick,red!70!black] (0,-1.25)--(0,-0.75);
+  \draw[->] (-3.5,-1.7)--(-2.3,-1.7) node[right]{動径方向 $\hat r$};
+  \node[align=left] at (4.3,0.6) {動径方向：$+2GM/r^3$\\（引き伸ばし）};
+  \node[align=left] at (4.3,-0.6) {横方向：$-GM/r^3$\\（押し縮め）};
+\end{tikzpicture}
+\caption{潮汐力。最初に円形に並んだ自由粒子（点）は、動径方向に伸び横方向に縮んだ楕円（青）に変形していく。}
+\label{fig:ch03:tidal}
+\end{figure}
+
+\subsection{地平面での潮汐力の大きさ}
+長さ $\ell$ の物体の両端の相対加速度は、動径方向に $\Delta a\simeq2GM\ell/r^3$。$r=\rs$ で評価すると
+\begin{equation}
+\Delta a\big|_{r=\rs}=\frac{2GM\ell}{\rs^3}=\frac{c^6\,\ell}{4G^2M^2}\ \propto\ \frac{1}{M^2}.
+\label{eq:ch03:tidal-horizon}
+\end{equation}
+\begin{itemize}
+  \item $M=10\,\Msun$（$\rs=29.5\,\mathrm{km}$）、$\ell=2\,\mathrm{m}$：$\Delta a\approx2\times10^8\,\mathrm{m/s^2}$。地平面に達するずっと前に物体は引き裂かれる。
+  \item $M=4.3\times10^6\,\Msun$（いて座 A$^*$、$\rs=1.27\times10^{10}\,\mathrm{m}$）、$\ell=2\,\mathrm{m}$：$\Delta a\approx1\times10^{-3}\,\mathrm{m/s^2}$。地平面を通過しても何も感じない。
+\end{itemize}
+質量の大きいブラックホールほど地平面での曲率は小さい。これは $K(\rs)=12/\rs^4$ が $M^{-4}$ に比例することとも整合する。いずれの場合も $r\to0$ では潮汐力は $r^{-3}$ で発散する。
+\begin{note}
+$G\Msun=1.327\times10^{20}\,\mathrm{m^3/s^2}$。$10\,\Msun$：$\Delta a=2\cdot1.327\times10^{21}\cdot2/(2.95\times10^4)^3=5.31\times10^{21}/2.57\times10^{13}=2.1\times10^8\,\mathrm{m/s^2}$。
+いて座 A$^*$：$GM=5.71\times10^{26}$、$\rs^3=2.05\times10^{30}$、$\Delta a=4\cdot5.71\times10^{26}/2.05\times10^{30}=1.1\times10^{-3}\,\mathrm{m/s^2}$。
+\end{note}

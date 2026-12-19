@@ -1,0 +1,55 @@
+\begin{thebibliography}{10}
+
+\bibitem{carroll}
+Sean~M. Carroll.
+\newblock {\em Spacetime and Geometry: An Introduction to General Relativity}.
+\newblock Addison-Wesley, San Francisco, 2004.
+
+\bibitem{wald}
+Robert~M. Wald.
+\newblock {\em General Relativity}.
+\newblock University of Chicago Press, Chicago, 1984.
+
+\bibitem{mtw}
+Charles~W. Misner, Kip~S. Thorne, and John~Archibald Wheeler.
+\newblock {\em Gravitation}.
+\newblock W. H. Freeman, San Francisco, 1973.
+
+\bibitem{schutz}
+Bernard~F. Schutz.
+\newblock {\em A First Course in General Relativity}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2009.
+
+\bibitem{hartle}
+James~B. Hartle.
+\newblock {\em Gravity: An Introduction to Einstein's General Relativity}.
+\newblock Addison-Wesley, San Francisco, 2003.
+
+\bibitem{lovelock1971}
+David Lovelock.
+\newblock The {E}instein tensor and its generalizations.
+\newblock {\em Journal of Mathematical Physics}, 12:498--501, 1971.
+
+\bibitem{ashby2003}
+Neil Ashby.
+\newblock Relativity in the global positioning system.
+\newblock {\em Living Reviews in Relativity}, 6:1, 2003.
+
+\bibitem{pound1960}
+R.~V. Pound and G.~A. Rebka.
+\newblock Apparent weight of photons.
+\newblock {\em Physical Review Letters}, 4:337--341, 1960.
+
+\bibitem{schwarzschild1916}
+Karl Schwarzschild.
+\newblock {\"U}ber das {G}ravitationsfeld eines {M}assenpunktes nach der
+  {E}insteinschen {T}heorie.
+\newblock {\em Sitzungsberichte der K{\"o}niglich Preussischen Akademie der
+  Wissenschaften}, pages 189--196, 1916.
+
+\bibitem{birkhoff1923}
+George~D. Birkhoff.
+\newblock {\em Relativity and Modern Physics}.
+\newblock Harvard University Press, Cambridge, MA, 1923.
+
+\end{thebibliography}

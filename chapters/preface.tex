@@ -1,0 +1,31 @@
+\chapter{はじめに}
+
+このノートは、一般相対論の最も基本的な厳密解であるシュワルツシルト解を、導出・物理的性質・測地線・因果構造・熱力学の順に調べるものである。
+
+\subsection*{読み方}
+\begin{itemize}
+  \item 本文には物理の流れと結果だけを書き、途中計算はすべて【注】（小さい字の段落）に書く。本文だけを読めば流れがつかめ、注を読めば計算を一行ずつ追えるようにしてある。
+  \item \textbf{仮定}はティール色の「仮定」ボックスに番号を付けて明示する。後の章では「仮定 2.1 の (S3) を使う」のように番号で参照し、どの結果がどの仮定に依存しているかを追えるようにする。
+  \item 各章の冒頭に、その章を読むのに必要な節を挙げる。「\S x.y」はその節と同じ章でそれより前の節を、「第 n 章」はその章全体を指す。挙げた節が前提とするものは繰り返さない。
+\end{itemize}
+
+\begin{conv}
+\begin{itemize}
+  \item 計量の符号は $(-,+,+,+)$。ミンコフスキー計量は $\eta_{\mu\nu}=\mathrm{diag}(-1,1,1,1)$。
+  \item ギリシャ文字の添字 $\mu,\nu,\dots$ は $0,1,2,3$、ラテン文字の添字 $i,j,\dots$ は空間成分 $1,2,3$ を走る。上下に同じ添字が現れたら和をとる（アインシュタインの縮約）。
+  \item 時間座標は $x^0=ct$ とし、長さの次元をもたせる。$\partial_\mu=\partial/\partial x^\mu$ なので $\partial_0=c^{-1}\partial_t$。
+  \item $G$ と $c$ は第3章まではすべて残す（幾何学単位系 $G=c=1$ との換算は付録\ref{app:C}）。
+  \item クリストッフェル記号・リーマンテンソル・リッチテンソルの定義は
+  \[
+  \Gamma^\lambda{}_{\mu\nu}=\tfrac12 g^{\lambda\sigma}(\partial_\mu g_{\nu\sigma}+\partial_\nu g_{\mu\sigma}-\partial_\sigma g_{\mu\nu}),\qquad
+  R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma},
+  \]
+  $R_{\mu\nu}=R^\rho{}_{\mu\rho\nu}$, $R=g^{\mu\nu}R_{\mu\nu}$。これは MTW・Wald・Carroll と同じ規約で、球面のスカラー曲率が正になる。
+  \item アインシュタイン方程式は $G_{\mu\nu}=\kappa T_{\mu\nu}$、$\kappa=8\pi G/c^4$。宇宙定数は $0$ とする。
+  \item シュワルツシルト半径を $\rs=2GM/c^2$ と書く。
+  \item 式番号のラベルは \texttt{eq:chNN:...}、仮定は \texttt{asm:...} の形にする。
+\end{itemize}
+\end{conv}
+
+\subsection*{主な参考書}
+一般相対論全般は Carroll~\cite{carroll}、Wald~\cite{wald}、Misner--Thorne--Wheeler~\cite{mtw}、Schutz~\cite{schutz}、Hartle~\cite{hartle} を参照した。各章で使った文献は付録\ref{app:D}にまとめる。

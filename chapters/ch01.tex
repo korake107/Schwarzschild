@@ -1,0 +1,487 @@
+\chapter{一般相対論の準備}\label{ch:ch01}
+
+\begin{prereq}
+特殊相対論（ローレンツ変換、4元速度、ミンコフスキー計量）、多変数の微積分、解析力学のオイラー–ラグランジュ方程式。
+\end{prereq}
+
+この章では、シュワルツシルト時空を調べるのに必要な一般相対論の道具を、座標成分による計算を中心にまとめる。多様体の厳密な定義には立ち入らず、「どの量がどう変換し、どう計算するか」を追えることを優先する。記法と符号の規約は「はじめに」の規約ボックスにまとめてある。
+
+本章で置く仮定は、時空のモデル（仮定\ref{asm:spacetime}）、時計仮説（仮定\ref{asm:clock}）、レヴィ＝チヴィタ接続（仮定\ref{asm:levicivita}）、場の方程式への要請（仮定\ref{asm:einstein}）、自由落下（仮定\ref{asm:geodesic}）の5つと、$\kappa$ を決めるときだけ使うニュートン極限の近似（仮定\ref{asm:newton}）である。以降の章はすべてこれらの上に立つ。
+
+%================================================
+\section{計量と固有時間}\label{sec:ch01:metric}
+%================================================
+
+\begin{myassm}{時空のモデル}{spacetime}
+時空は4次元の滑らかな多様体 $M$ であり、各点の近傍に座標 $x^\mu=(x^0,x^1,x^2,x^3)$ が張れる。$M$ 上には対称（$g_{\mu\nu}=g_{\nu\mu}$）かつ非退化（$\det g_{\mu\nu}\neq0$）な2階テンソル場 $g_{\mu\nu}(x)$、すなわち\term{計量}{metric}が与えられていて、各点でその固有値の符号は $(-,+,+,+)$ である（ローレンツ計量）。
+\end{myassm}
+
+近接した2点 $x^\mu$ と $x^\mu+\diff x^\mu$ の「距離の2乗」を
+\begin{equation}
+\diff s^2=g_{\mu\nu}(x)\,\diff x^\mu\diff x^\nu \label{eq:ch01:ds2}
+\end{equation}
+で定め、\term{線素}{line element}と呼ぶ。特殊相対論の慣性系では $g_{\mu\nu}=\eta_{\mu\nu}$ であり、
+\begin{equation}
+\diff s^2=-c^2\diff t^2+\diff x^2+\diff y^2+\diff z^2 . \label{eq:ch01:minkowski}
+\end{equation}
+
+\subsection{座標変換とテンソル}
+$\diff s^2$ は2点の間の幾何学的な量なので、座標の選び方によらないとする。別の座標 $x'^\mu$ に移ると、計量の成分は
+\begin{equation}
+g'_{\mu\nu}(x')=\pdv{x^\alpha}{x'^\mu}\pdv{x^\beta}{x'^\nu}\,g_{\alpha\beta}(x) \label{eq:ch01:gtrans}
+\end{equation}
+と変換する。
+\begin{note}
+連鎖律より $\diff x^\alpha=(\partial x^\alpha/\partial x'^\mu)\diff x'^\mu$。これを \eqref{eq:ch01:ds2} に代入すると
+$\diff s^2=g_{\alpha\beta}(\partial x^\alpha/\partial x'^\mu)(\partial x^\beta/\partial x'^\nu)\diff x'^\mu\diff x'^\nu$。
+これが任意の $\diff x'$ について $g'_{\mu\nu}\diff x'^\mu\diff x'^\nu$ に等しく、両辺の係数はともに $\mu\nu$ について対称なので、係数どうしが等しい。これが \eqref{eq:ch01:gtrans}。
+\end{note}
+
+一般に、上付き添字ごとに $\partial x'/\partial x$、下付き添字ごとに $\partial x/\partial x'$ を1つずつ掛けて変換する量を\term{テンソル}{tensor}と呼ぶ。たとえばベクトル $V^\mu$ と1形式 $\omega_\mu$ は
+\begin{equation}
+V'^\mu=\pdv{x'^\mu}{x^\alpha}V^\alpha,\qquad \omega'_\mu=\pdv{x^\alpha}{x'^\mu}\omega_\alpha
+\end{equation}
+と変換し、縮約 $\omega_\mu V^\mu$ はスカラー（座標によらない）になる。テンソルの方程式は、ある座標系で成り立てばすべての座標系で成り立つ。これが一般相対論の方程式をテンソルで書く理由である。
+
+$g_{\mu\nu}$ の逆行列を $g^{\mu\nu}$（$g^{\mu\lambda}g_{\lambda\nu}=\delta^\mu{}_\nu$）とし、添字の上げ下げを $V_\mu=g_{\mu\nu}V^\nu$, $\omega^\mu=g^{\mu\nu}\omega_\nu$ で行う。計量の行列式を $g\equiv\det g_{\mu\nu}$ と書く。ローレンツ計量では $g<0$ である。体積要素 $\sqrt{-g}\,\diff^4x$ は座標変換で不変である。
+\begin{note}
+\eqref{eq:ch01:gtrans} の行列式をとると $g'=J^2g$、$J=\det(\partial x/\partial x')$。一方 $\diff^4x=|J|\,\diff^4x'$。よって $\sqrt{-g'}\,\diff^4x'=|J|\sqrt{-g}\,\diff^4x'=\sqrt{-g}\,\diff^4x$。
+\end{note}
+
+\begin{myex}{球座標でのミンコフスキー計量}{flat-spherical}
+$x=r\sin\theta\cos\phi$, $y=r\sin\theta\sin\phi$, $z=r\cos\theta$ とすると、\eqref{eq:ch01:minkowski} は
+\begin{equation}
+\diff s^2=-c^2\diff t^2+\diff r^2+r^2(\diff\theta^2+\sin^2\theta\,\diff\phi^2)
+\equiv-c^2\diff t^2+\diff r^2+r^2\diff\Omega^2 \label{eq:ch01:flat-spherical}
+\end{equation}
+になる。$\diff\Omega^2=\diff\theta^2+\sin^2\theta\,\diff\phi^2$ は単位球面の線素である。成分は $g_{00}=-1$, $g_{rr}=1$, $g_{\theta\theta}=r^2$, $g_{\phi\phi}=r^2\sin^2\theta$ で、$\sqrt{-g}=r^2\sin\theta$。成分が座標に依存しても、時空は平坦のままである。第2章のシュワルツシルト計量は $r\to\infty$ でこの形に近づく。
+\end{myex}
+\begin{note}
+$\diff x=\sin\theta\cos\phi\,\diff r+r\cos\theta\cos\phi\,\diff\theta-r\sin\theta\sin\phi\,\diff\phi$ などを2乗して足すと、交差項は打ち消し合い、$\diff x^2+\diff y^2+\diff z^2=\diff r^2+r^2\diff\theta^2+r^2\sin^2\theta\,\diff\phi^2$。たとえば $\diff r\,\diff\theta$ の係数は $2r\sin\theta\cos\theta(\cos^2\phi+\sin^2\phi)-2r\cos\theta\sin\theta=0$。
+\end{note}
+
+\subsection{時間的・ヌル・空間的}
+接ベクトル $\diff x^\mu$ は、$\diff s^2<0$ のとき\term{時間的}{timelike}、$\diff s^2=0$ のとき\term{ヌル}{null}、$\diff s^2>0$ のとき\term{空間的}{spacelike}であるという。各点でヌルベクトルの集合は円錐（\term{光円錐}{light cone}）をなし、質点の世界線は時間的、光の世界線はヌルである（\S\ref{sec:ch01:geodesic} の仮定\ref{asm:geodesic}）。計量の符号が $(-,+,+,+)$ であるという仮定\ref{asm:spacetime}は、各点で局所的に特殊相対論と同じ光円錐の構造があるということである。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \fill[blue!8] (0,0)--(2,2)--(-2,2)--cycle;
+  \fill[red!8] (0,0)--(2,-2)--(-2,-2)--cycle;
+  \draw[->] (-2.6,0)--(2.8,0) node[right]{$x$};
+  \draw[->] (0,-2.4)--(0,2.6) node[above]{$ct$};
+  \draw[thick,orange!80!black] (-2,-2)--(2,2) (2,-2)--(-2,2);
+  \node at (1.2,1.3) {未来};
+  \node at (0.9,-1.6) {過去};
+  \node at (2.2,0.6) {空間的};
+  \node at (-2.2,0.6) {空間的};
+  \node[orange!80!black] at (2.55,2.15) {$\diff s^2=0$};
+  \draw[very thick,blue!70!black] plot[smooth] coordinates {(-0.3,-2.2) (-0.1,-1) (0,0) (0.35,1) (0.4,2.2)};
+  \node[blue!70!black,left] at (-0.15,-1.3) {質点の世界線};
+\end{tikzpicture}
+\caption{1点での光円錐。質点の世界線の接ベクトルは常に光円錐の内側（時間的）にある。}
+\label{fig:ch01:lightcone}
+\end{figure}
+
+\subsection{固有時間}
+時間的な世界線 $x^\mu(\lambda)$（$\lambda$ は任意のパラメータ）に沿った\term{固有時間}{proper time}を
+\begin{equation}
+\tau=\frac1c\int\sqrt{-g_{\mu\nu}\dv{x^\mu}{\lambda}\dv{x^\nu}{\lambda}}\;\diff\lambda,
+\qquad\text{すなわち}\quad c^2\diff\tau^2=-\diff s^2 \label{eq:ch01:propertime}
+\end{equation}
+で定める。これは座標の選び方にも、パラメータ $\lambda$ の選び方にもよらない。
+\begin{note}
+座標によらないのは被積分関数がスカラーだから。$\lambda\to\tilde\lambda(\lambda)$（$\diff\tilde\lambda/\diff\lambda>0$）とすると、根号の中が $(\diff\tilde\lambda/\diff\lambda)^2$ 倍、$\diff\lambda=\diff\tilde\lambda/(\diff\tilde\lambda/\diff\lambda)$ なので打ち消し合う。
+\end{note}
+固有時間をパラメータにとった接ベクトル $u^\mu=\diff x^\mu/\diff\tau$ を\term{4元速度}{four-velocity}と呼ぶ。定義 \eqref{eq:ch01:propertime} から直ちに
+\begin{equation}
+g_{\mu\nu}u^\mu u^\nu=-c^2 . \label{eq:ch01:unorm}
+\end{equation}
+\begin{note}
+\eqref{eq:ch01:propertime} で $\lambda=\tau$ とすると被積分関数は $1$ でなければならないので、$-g_{\mu\nu}u^\mu u^\nu=c^2$。
+\end{note}
+
+固有時間を物理的な時計の読みと結びつけるには、次の仮定が要る。
+\begin{myassm}{時計仮説}{clock}
+理想的な時計は、加速度の有無によらず、自分の世界線に沿った固有時間 \eqref{eq:ch01:propertime} を刻む。
+\end{myassm}
+特殊相対論で「動く時計は遅れる」と言うときにも暗に使っている仮定である。加速度をもつ時計の読みが瞬間的な速度だけで決まる、という主張なので、実験で確かめるべき物理的な内容をもつ（ミューオン貯蔵リングの実験で非常に大きな加速度のもとでも確かめられている）。第3章の重力による時間の遅れはこの仮定に基づく。
+
+%================================================
+\section{共変微分とクリストッフェル記号}\label{sec:ch01:connection}
+%================================================
+
+\subsection{偏微分はテンソルにならない}
+スカラー $f$ の偏微分 $\partial_\mu f$ は1形式として変換するが、ベクトルの偏微分 $\partial_\nu V^\mu$ はテンソルとして変換しない：
+\begin{equation}
+\partial'_\nu V'^\mu=\pdv{x^\beta}{x'^\nu}\pdv{x'^\mu}{x^\alpha}\,\partial_\beta V^\alpha
++\underbrace{\pdv{x^\beta}{x'^\nu}\frac{\partial^2x'^\mu}{\partial x^\beta\partial x^\alpha}V^\alpha}_{\text{余分な項}} .
+\label{eq:ch01:dVtrans}
+\end{equation}
+\begin{note}
+$\partial'_\nu=(\partial x^\beta/\partial x'^\nu)\partial_\beta$ を $V'^\mu=(\partial x'^\mu/\partial x^\alpha)V^\alpha$ に作用させ、積の微分を使う。第2項は変換行列そのものが場所によることから来る。
+\end{note}
+余分な項は、離れた2点のベクトルを座標成分のまま比べていることから生じる。これを補正する量を導入する。
+
+\subsection{共変微分}
+\begin{mydef}{共変微分}{covariant}
+\term{接続}{connection}の係数 $\Gamma^\lambda{}_{\mu\nu}$ を用いて、
+\begin{align}
+\nabla_\mu V^\nu&=\partial_\mu V^\nu+\Gamma^\nu{}_{\mu\lambda}V^\lambda, \label{eq:ch01:nablaV}\\
+\nabla_\mu\omega_\nu&=\partial_\mu\omega_\nu-\Gamma^\lambda{}_{\mu\nu}\omega_\lambda, \label{eq:ch01:nablaw}\\
+\nabla_\mu f&=\partial_\mu f\qquad(\text{スカラー})
+\end{align}
+と定め、一般のテンソルには上付き添字ごとに $+\Gamma$、下付き添字ごとに $-\Gamma$ の項を1つずつ付ける。例：$\nabla_\lambda g_{\mu\nu}=\partial_\lambda g_{\mu\nu}-\Gamma^\sigma{}_{\lambda\mu}g_{\sigma\nu}-\Gamma^\sigma{}_{\lambda\nu}g_{\mu\sigma}$。
+\end{mydef}
+$\nabla_\mu V^\nu$ がテンソルになるためには、$\Gamma$ が
+\begin{equation}
+\Gamma'^\lambda{}_{\mu\nu}=\pdv{x'^\lambda}{x^\alpha}\pdv{x^\beta}{x'^\mu}\pdv{x^\gamma}{x'^\nu}\Gamma^\alpha{}_{\beta\gamma}
+-\pdv{x^\beta}{x'^\mu}\pdv{x^\gamma}{x'^\nu}\frac{\partial^2x'^\lambda}{\partial x^\beta\partial x^\gamma}
+\label{eq:ch01:Gammatrans}
+\end{equation}
+と変換すればよい。第2項があるので $\Gamma$ 自身はテンソルではない。とくに、ある1点で $\Gamma=0$ となる座標を選ぶことができる（\S\ref{subsec:ch01:LIF}）。
+\begin{note}
+\eqref{eq:ch01:Gammatrans} の第2項に $V'^\nu=(\partial x'^\nu/\partial x^\gamma)V^\gamma$ を掛けると $-(\partial x^\beta/\partial x'^\mu)(\partial^2x'^\lambda/\partial x^\beta\partial x^\gamma)V^\gamma$ となり、\eqref{eq:ch01:dVtrans} の余分な項をちょうど打ち消す。
+1形式の規則 \eqref{eq:ch01:nablaw} は、$\nabla$ がライプニッツ則を満たし、スカラー $\omega_\nu V^\nu$ に対して $\nabla_\mu(\omega_\nu V^\nu)=\partial_\mu(\omega_\nu V^\nu)$ となることを要請すると決まる：左辺 $=(\nabla_\mu\omega_\nu)V^\nu+\omega_\nu(\partial_\mu V^\nu+\Gamma^\nu{}_{\mu\lambda}V^\lambda)$ を右辺 $=(\partial_\mu\omega_\nu)V^\nu+\omega_\nu\partial_\mu V^\nu$ と比べ、$V$ が任意であることを使う。
+\end{note}
+
+\subsection{レヴィ＝チヴィタ接続}
+接続の選び方には自由度があるが、一般相対論では次のものを使う。
+\begin{myassm}{レヴィ＝チヴィタ接続}{levicivita}
+接続は次の2条件を満たす。
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{ねじれがない}：$\Gamma^\lambda{}_{\mu\nu}=\Gamma^\lambda{}_{\nu\mu}$。
+  \item \textbf{計量と両立する}：$\nabla_\lambda g_{\mu\nu}=0$。
+\end{enumerate}
+\end{myassm}
+(ii) は、平行移動（\S\ref{subsec:ch01:parallel}）で内積が保たれる、つまり物差しの長さや時計の刻みが運んでも変わらないことを意味する。(i) は、各点で $\Gamma=0$ となる局所慣性系がとれること（\S\ref{subsec:ch01:LIF}）と結びついている。(i) を外した理論（アインシュタイン＝カルタン理論など）もあるので、これは仮定である。
+
+\begin{mythm}{クリストッフェル記号}{christoffel}
+仮定\ref{asm:levicivita}を満たす接続はただ1つで、
+\begin{equation}
+\Gamma^\lambda{}_{\mu\nu}=\frac12g^{\lambda\sigma}\left(\partial_\mu g_{\nu\sigma}+\partial_\nu g_{\mu\sigma}-\partial_\sigma g_{\mu\nu}\right)
+\label{eq:ch01:christoffel}
+\end{equation}
+で与えられる。これを\term{クリストッフェル記号}{Christoffel symbol}と呼ぶ。
+\end{mythm}
+\begin{note}
+(ii) を書き下すと $\partial_\lambda g_{\mu\nu}=\Gamma^\sigma{}_{\lambda\mu}g_{\sigma\nu}+\Gamma^\sigma{}_{\lambda\nu}g_{\mu\sigma}$。$\Gamma_{\nu\lambda\mu}\equiv g_{\nu\sigma}\Gamma^\sigma{}_{\lambda\mu}$ と書くと
+\[
+\text{(a)}\ \partial_\lambda g_{\mu\nu}=\Gamma_{\nu\lambda\mu}+\Gamma_{\mu\lambda\nu},\quad
+\text{(b)}\ \partial_\mu g_{\nu\lambda}=\Gamma_{\lambda\mu\nu}+\Gamma_{\nu\mu\lambda},\quad
+\text{(c)}\ \partial_\nu g_{\lambda\mu}=\Gamma_{\mu\nu\lambda}+\Gamma_{\lambda\nu\mu}.
+\]
+(b)$+$(c)$-$(a) を作り、(i)（後ろ2つの添字の対称性）を使うと、$\Gamma_{\nu\mu\lambda}$ と $\Gamma_{\nu\lambda\mu}$、$\Gamma_{\mu\nu\lambda}$ と $\Gamma_{\mu\lambda\nu}$ が打ち消し合い、$\partial_\mu g_{\nu\lambda}+\partial_\nu g_{\lambda\mu}-\partial_\lambda g_{\mu\nu}=2\Gamma_{\lambda\mu\nu}$。$g^{\rho\lambda}$ を掛けると \eqref{eq:ch01:christoffel}（添字の名前を付け替えた形）。解が一意に決まったので一意性も示された。
+\end{note}
+
+計算でよく使う公式を2つ挙げる。
+\begin{align}
+\Gamma^\mu{}_{\mu\nu}&=\partial_\nu\ln\sqrt{-g}, \label{eq:ch01:trGamma}\\
+\nabla_\mu V^\mu&=\frac{1}{\sqrt{-g}}\partial_\mu\left(\sqrt{-g}\,V^\mu\right). \label{eq:ch01:div}
+\end{align}
+\begin{note}
+\eqref{eq:ch01:christoffel} で $\lambda=\mu$ と縮約すると、第1項と第3項は $g^{\mu\sigma}$ の対称性で打ち消し合い、$\Gamma^\mu{}_{\mu\nu}=\frac12g^{\mu\sigma}\partial_\nu g_{\mu\sigma}$。行列の公式 $\delta\ln\det A=\mathrm{tr}(A^{-1}\delta A)$ より $g^{\mu\sigma}\partial_\nu g_{\mu\sigma}=\partial_\nu\ln|g|$。よって \eqref{eq:ch01:trGamma}。\eqref{eq:ch01:div} は $\nabla_\mu V^\mu=\partial_\mu V^\mu+(\partial_\mu\ln\sqrt{-g})V^\mu$ を書き直したもの。
+\end{note}
+
+計量が対角のときは、\eqref{eq:ch01:christoffel} はさらに簡単になる（添字について和をとらない）：
+\begin{equation}
+\Gamma^\lambda{}_{\lambda\lambda}=\partial_\lambda\ln\sqrt{|g_{\lambda\lambda}|},\quad
+\Gamma^\lambda{}_{\lambda\mu}=\Gamma^\lambda{}_{\mu\lambda}=\partial_\mu\ln\sqrt{|g_{\lambda\lambda}|},\quad
+\Gamma^\lambda{}_{\mu\mu}=-\frac{1}{2g_{\lambda\lambda}}\partial_\lambda g_{\mu\mu},
+\label{eq:ch01:diagGamma}
+\end{equation}
+（$\mu\neq\lambda$）で、3つの添字がすべて異なるものは $0$。第2章ではこの式を使う。
+\begin{note}
+対角なら $g^{\lambda\sigma}=\delta^{\lambda\sigma}/g_{\lambda\lambda}$ なので $\Gamma^\lambda{}_{\mu\nu}=\frac{1}{2g_{\lambda\lambda}}(\partial_\mu g_{\nu\lambda}+\partial_\nu g_{\mu\lambda}-\partial_\lambda g_{\mu\nu})$。$g_{\nu\lambda}$ は $\nu=\lambda$ のときしか $0$ でない。(1) $\mu=\nu=\lambda$：$\frac{1}{2g_{\lambda\lambda}}\partial_\lambda g_{\lambda\lambda}$。(2) $\nu=\lambda\neq\mu$：第1項だけ残り $\frac{1}{2g_{\lambda\lambda}}\partial_\mu g_{\lambda\lambda}$。(3) $\mu=\nu\neq\lambda$：第3項だけ残る。(4) 3つとも異なる：どの項も非対角成分なので $0$。
+\end{note}
+
+\begin{myex}{平面の極座標}{polar}
+$\diff s^2=\diff r^2+r^2\diff\theta^2$ に \eqref{eq:ch01:diagGamma} を使うと、$0$ でない成分は
+\[
+\Gamma^r{}_{\theta\theta}=-r,\qquad \Gamma^\theta{}_{r\theta}=\Gamma^\theta{}_{\theta r}=\frac1r .
+\]
+平面は平坦なのに $\Gamma\neq0$ である。$\Gamma$ は座標の曲がり具合も拾うので、時空が曲がっているかどうかは $\Gamma$ ではなく次節の曲率で判定する。
+\end{myex}
+
+\subsection{平行移動}\label{subsec:ch01:parallel}
+曲線 $x^\mu(\lambda)$ に沿ったベクトル場 $V^\mu(\lambda)$ の\term{共変微分}{}を
+\begin{equation}
+\frac{DV^\mu}{\diff\lambda}\equiv\dv{x^\nu}{\lambda}\nabla_\nu V^\mu=\dv{V^\mu}{\lambda}+\Gamma^\mu{}_{\nu\rho}\dv{x^\nu}{\lambda}V^\rho
+\label{eq:ch01:Ddlambda}
+\end{equation}
+と書き、$DV^\mu/\diff\lambda=0$ のとき $V$ は曲線に沿って\term{平行移動}{parallel transport}されるという。仮定\ref{asm:levicivita}(ii) のもとで、平行移動される2つのベクトルの内積 $g_{\mu\nu}V^\mu W^\nu$ は一定である。
+\begin{note}
+$\dv{\lambda}(g_{\mu\nu}V^\mu W^\nu)=\dv{x^\rho}{\lambda}\nabla_\rho(g_{\mu\nu}V^\mu W^\nu)=\dv{x^\rho}{\lambda}\left[(\nabla_\rho g_{\mu\nu})V^\mu W^\nu+g_{\mu\nu}(\nabla_\rho V^\mu)W^\nu+g_{\mu\nu}V^\mu\nabla_\rho W^\nu\right]$。第1項は (ii) で、第2・3項は平行移動の条件で $0$。
+\end{note}
+
+%================================================
+\section{リーマン曲率とリッチテンソル}\label{sec:ch01:curvature}
+%================================================
+
+\subsection{リーマンテンソル}
+共変微分は一般に交換しない。その交換子で曲率を定義する。
+\begin{mydef}{リーマン曲率テンソル}{riemann}
+ベクトル $V^\rho$ に対して
+\begin{equation}
+[\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma \label{eq:ch01:commutator}
+\end{equation}
+で定まるテンソル $R^\rho{}_{\sigma\mu\nu}$ を\term{リーマン曲率テンソル}{Riemann curvature tensor}と呼ぶ。成分は
+\begin{equation}
+R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}
++\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma}.
+\label{eq:ch01:riemann}
+\end{equation}
+\end{mydef}
+\begin{note}
+$\nabla_\nu V^\rho$ は $(1,1)$ テンソルなので
+$\nabla_\mu\nabla_\nu V^\rho=\partial_\mu(\nabla_\nu V^\rho)-\Gamma^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho+\Gamma^\rho{}_{\mu\lambda}\nabla_\nu V^\lambda$。
+$\mu\leftrightarrow\nu$ で反対称化すると、第2項は仮定\ref{asm:levicivita}(i) で消える。残りを展開すると
+\[
+\partial_\mu(\partial_\nu V^\rho+\Gamma^\rho{}_{\nu\sigma}V^\sigma)+\Gamma^\rho{}_{\mu\lambda}(\partial_\nu V^\lambda+\Gamma^\lambda{}_{\nu\sigma}V^\sigma)-(\mu\leftrightarrow\nu).
+\]
+$\partial_\mu\partial_\nu V^\rho$ は対称なので消える。$\partial V$ を含む項 $\Gamma^\rho{}_{\nu\sigma}\partial_\mu V^\sigma+\Gamma^\rho{}_{\mu\lambda}\partial_\nu V^\lambda-(\mu\leftrightarrow\nu)$ も互いに打ち消す。残るのは $(\partial_\mu\Gamma^\rho{}_{\nu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-(\mu\leftrightarrow\nu))V^\sigma$ で、これが \eqref{eq:ch01:riemann}。左辺がテンソルなので、$\Gamma$ がテンソルでなくても $R$ はテンソルになる。
+\end{note}
+
+時空が平坦（ある座標で至るところ $g_{\mu\nu}=\eta_{\mu\nu}$）なら $\Gamma=0$ なので $R=0$。逆に $R=0$ なら局所的に平坦な座標がとれることも示せる（\cite{carroll} \S3.6）。また $R$ は、微小な閉曲線に沿ってベクトルを平行移動して戻したときの「ずれ」を与える。曲率がテンソルなので、ある座標で $R\neq0$ ならどの座標でも $R\neq0$ であり、座標変換では消せない。
+
+\subsection{局所慣性系と自由度の数え上げ}\label{subsec:ch01:LIF}
+任意の点 $p$ のまわりで、
+\begin{equation}
+g_{\mu\nu}(p)=\eta_{\mu\nu},\qquad \partial_\lambda g_{\mu\nu}(p)=0\quad(\text{したがって }\Gamma(p)=0)
+\label{eq:ch01:LIF}
+\end{equation}
+となる座標（\term{局所慣性系}{local inertial frame}）がとれる。しかし2階微分 $\partial\partial g(p)$ は一般に消せず、消せない部分がちょうど曲率である。
+\begin{note}
+\textbf{数え上げ}：新しい座標 $x'$ を $p$ のまわりで $x^\mu=x^\mu(p)+A^\mu{}_\nu x'^\nu+\frac12B^\mu{}_{\nu\rho}x'^\nu x'^\rho+\frac16C^\mu{}_{\nu\rho\sigma}x'^\nu x'^\rho x'^\sigma+\cdots$ と展開し、\eqref{eq:ch01:gtrans} に代入する。
+(0次) $g'(p)$ は10成分、自由に選べる $A$ は16成分。$g'(p)=\eta$ にしても6成分（ローレンツ変換）が余る。
+(1次) $\partial g'(p)$ は $10\times4=40$ 成分、$B$（下2つの添字が対称）は $4\times10=40$ 成分。ちょうど全部消せる。
+(2次) $\partial\partial g'(p)$ は $10\times10=100$ 成分、$C$（下3つが対称）は $4\times20=80$ 成分。$100-80=20$ 成分が残る。これは次に示すリーマンテンソルの独立成分の数と一致する。
+\end{note}
+
+局所慣性系では $\Gamma(p)=0$ なので \eqref{eq:ch01:riemann} の $\Gamma\Gamma$ の項が落ち、添字を下げた $R_{\rho\sigma\mu\nu}=g_{\rho\lambda}R^\lambda{}_{\sigma\mu\nu}$ は
+\begin{equation}
+R_{\rho\sigma\mu\nu}(p)=\frac12\left(\partial_\mu\partial_\sigma g_{\rho\nu}-\partial_\mu\partial_\rho g_{\sigma\nu}-\partial_\nu\partial_\sigma g_{\rho\mu}+\partial_\nu\partial_\rho g_{\sigma\mu}\right)
+\label{eq:ch01:RiemannLIF}
+\end{equation}
+となる。
+\begin{note}
+$\partial g(p)=0$ なので $\partial_\mu\Gamma^\rho{}_{\nu\sigma}=g^{\rho\lambda}\partial_\mu\Gamma_{\lambda\nu\sigma}$、$\Gamma_{\lambda\nu\sigma}=\frac12(\partial_\nu g_{\sigma\lambda}+\partial_\sigma g_{\nu\lambda}-\partial_\lambda g_{\nu\sigma})$。$\partial_\mu\Gamma_{\rho\nu\sigma}-\partial_\nu\Gamma_{\rho\mu\sigma}$ を書き出すと、$\partial_\mu\partial_\nu g_{\sigma\rho}$ の項が打ち消し、\eqref{eq:ch01:RiemannLIF} の4項が残る。
+\end{note}
+
+\subsection{対称性}
+\eqref{eq:ch01:RiemannLIF} から、次の対称性が読みとれる。テンソルの等式なので、1つの座標系で示せばすべての座標系で成り立つ。
+\begin{align}
+&R_{\rho\sigma\mu\nu}=-R_{\rho\sigma\nu\mu}=-R_{\sigma\rho\mu\nu},\qquad R_{\rho\sigma\mu\nu}=R_{\mu\nu\rho\sigma}, \label{eq:ch01:Rsym}\\
+&R_{\rho\sigma\mu\nu}+R_{\rho\mu\nu\sigma}+R_{\rho\nu\sigma\mu}=0\qquad(\text{第1ビアンキ恒等式}). \label{eq:ch01:bianchi1}
+\end{align}
+4次元での独立な成分は20個である。
+\begin{note}
+\eqref{eq:ch01:RiemannLIF} で $\mu\leftrightarrow\nu$、$\rho\leftrightarrow\sigma$、$(\rho\sigma)\leftrightarrow(\mu\nu)$ を入れ替えて確かめる。\eqref{eq:ch01:bianchi1} は $\sigma,\mu,\nu$ を巡回させた3つの和をとると12項が2つずつ打ち消し合う。
+\textbf{独立成分の数}：反対称な組 $[\rho\sigma]$ と $[\mu\nu]$ はそれぞれ $\binom42=6$ 通り。$R$ はこの $6\times6$ 行列として対称なので $6\cdot7/2=21$ 成分。\eqref{eq:ch01:bianchi1} は \eqref{eq:ch01:Rsym} のもとでは完全反対称部分 $R_{[\rho\sigma\mu\nu]}=0$ という1条件だけを新たに課す（4つの添字が全部異なるときだけ非自明）。よって $21-1=20$。一般の $n$ 次元では $n^2(n^2-1)/12$。
+\end{note}
+
+\subsection{リッチテンソルとスカラー曲率}
+\begin{mydef}{リッチテンソル・スカラー曲率・アインシュタインテンソル}{ricci}
+\begin{equation}
+R_{\mu\nu}=R^\rho{}_{\mu\rho\nu},\qquad R=g^{\mu\nu}R_{\mu\nu},\qquad G_{\mu\nu}=R_{\mu\nu}-\frac12g_{\mu\nu}R .
+\label{eq:ch01:ricci}
+\end{equation}
+$R_{\mu\nu}$ と $G_{\mu\nu}$ は \eqref{eq:ch01:Rsym} より対称である。
+\end{mydef}
+\eqref{eq:ch01:riemann} を縮約すると、計算に便利な形
+\begin{equation}
+R_{\mu\nu}=\partial_\rho\Gamma^\rho{}_{\mu\nu}-\partial_\nu\Gamma^\rho{}_{\rho\mu}
++\Gamma^\rho{}_{\rho\lambda}\Gamma^\lambda{}_{\mu\nu}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\rho\mu}
+\label{eq:ch01:ricci-formula}
+\end{equation}
+を得る。第2項・第3項の $\Gamma^\rho{}_{\rho\mu}$ には \eqref{eq:ch01:trGamma} が使える。
+
+\begin{myex}{半径 $a$ の球面}{sphere}
+$\diff s^2=a^2(\diff\theta^2+\sin^2\theta\,\diff\phi^2)$ では、$\Gamma^\theta{}_{\phi\phi}=-\sin\theta\cos\theta$, $\Gamma^\phi{}_{\theta\phi}=\cot\theta$ で、
+\[
+R^\theta{}_{\phi\theta\phi}=\sin^2\theta,\qquad R_{\theta\theta}=1,\quad R_{\phi\phi}=\sin^2\theta,\qquad R=\frac{2}{a^2}>0 .
+\]
+規約ボックスで述べた「球面のスカラー曲率が正」はこの意味である。同じ形の計算が第2章の $R_{\theta\theta}$ にも現れる。
+\end{myex}
+\begin{note}
+$R^\theta{}_{\phi\theta\phi}=\partial_\theta\Gamma^\theta{}_{\phi\phi}-\partial_\phi\Gamma^\theta{}_{\theta\phi}+\Gamma^\theta{}_{\theta\lambda}\Gamma^\lambda{}_{\phi\phi}-\Gamma^\theta{}_{\phi\lambda}\Gamma^\lambda{}_{\theta\phi}
+=-(\cos^2\theta-\sin^2\theta)-0+0-(-\sin\theta\cos\theta)\cot\theta=\sin^2\theta$。
+$R_{\phi\phi}=R^\theta{}_{\phi\theta\phi}=\sin^2\theta$、$R_{\theta\theta}=R^\phi{}_{\theta\phi\theta}=g^{\phi\phi}g_{\theta\theta}R^\theta{}_{\phi\theta\phi}=1$（\eqref{eq:ch01:Rsym} を使った）。$R=g^{\theta\theta}R_{\theta\theta}+g^{\phi\phi}R_{\phi\phi}=1/a^2+1/a^2$。
+\end{note}
+
+\subsection{第2ビアンキ恒等式}
+\begin{equation}
+\nabla_\lambda R_{\rho\sigma\mu\nu}+\nabla_\rho R_{\sigma\lambda\mu\nu}+\nabla_\sigma R_{\lambda\rho\mu\nu}=0 .
+\label{eq:ch01:bianchi2}
+\end{equation}
+これを2回縮約すると、アインシュタインテンソルの発散が恒等的に消える：
+\begin{equation}
+\nabla^\mu G_{\mu\nu}=0 . \label{eq:ch01:contracted-bianchi}
+\end{equation}
+これが次節で場の方程式の形を決める鍵になる。
+\begin{note}
+\eqref{eq:ch01:bianchi2}：局所慣性系では $\nabla_\lambda R_{\rho\sigma\mu\nu}(p)=\partial_\lambda R_{\rho\sigma\mu\nu}(p)$ で、\eqref{eq:ch01:riemann} の $\Gamma\Gamma$ 項の微分は $\Gamma(p)=0$ で消えるので $\partial_\lambda(\partial_\mu\Gamma_{\rho\nu\sigma}-\partial_\nu\Gamma_{\rho\mu\sigma})$ が残る。$(\lambda\rho\sigma)$ について巡回和をとると $\Gamma_{\rho\nu\sigma}$ の具体形から $\partial\partial\partial g$ の項がすべて打ち消し合う。
+\eqref{eq:ch01:contracted-bianchi}：\eqref{eq:ch01:bianchi2} に $g^{\rho\mu}$ を掛けると（$\nabla g=0$ なので $g$ は $\nabla$ を素通りする）、
+$g^{\rho\mu}R_{\rho\sigma\mu\nu}=R_{\sigma\nu}$、$g^{\rho\mu}R_{\lambda\rho\mu\nu}=-R_{\lambda\nu}$ より
+$\nabla_\lambda R_{\sigma\nu}+\nabla^\mu R_{\sigma\lambda\mu\nu}-\nabla_\sigma R_{\lambda\nu}=0$。
+さらに $g^{\sigma\nu}$ を掛けると、$g^{\sigma\nu}R_{\sigma\lambda\mu\nu}=-R_{\lambda\mu}$ より $\nabla_\lambda R-\nabla^\mu R_{\lambda\mu}-\nabla^\nu R_{\lambda\nu}=0$、すなわち $\nabla^\mu R_{\mu\lambda}=\frac12\nabla_\lambda R$。これは $\nabla^\mu G_{\mu\lambda}=0$ と同じ。
+\end{note}
+
+%================================================
+\section{アインシュタイン方程式}\label{sec:ch01:einstein}
+%================================================
+
+\subsection{エネルギー運動量テンソル}
+物質の分布は対称テンソル $T^{\mu\nu}$（\term{エネルギー運動量テンソル}{energy-momentum tensor}）で表す。$T^{00}$ がエネルギー密度、$T^{0i}/c$ が運動量密度、$T^{ij}$ が応力である。例：
+\begin{align}
+\text{ダスト（圧力のない物質）：}\quad &T^{\mu\nu}=\rho\,u^\mu u^\nu, \label{eq:ch01:dust}\\
+\text{完全流体：}\quad &T^{\mu\nu}=\left(\rho+\frac{p}{c^2}\right)u^\mu u^\nu+p\,g^{\mu\nu}.
+\end{align}
+$\rho$ は流体の静止系で測った質量密度、$p$ は圧力である。特殊相対論でのエネルギー・運動量保存 $\partial_\mu T^{\mu\nu}=0$ を曲がった時空に移すと
+\begin{equation}
+\nabla_\mu T^{\mu\nu}=0 \label{eq:ch01:Tconservation}
+\end{equation}
+となる（\term{最小結合}{minimal coupling}：局所慣性系での法則の $\partial$ を $\nabla$ に置き換える）。
+
+\subsection{場の方程式の決定}
+\begin{myassm}{場の方程式への要請}{einstein}
+\begin{enumerate}[label=(E\arabic*)]
+  \item 重力場（計量）の方程式はテンソルの方程式 $E_{\mu\nu}=\kappa\,T_{\mu\nu}$ の形をもつ。源は $T_{\mu\nu}$ だけで、$\kappa$ は定数。
+  \item $E_{\mu\nu}$ は対称で、$g_{\mu\nu}$ とその2階までの微分だけで作られる。
+  \item 物質は \eqref{eq:ch01:Tconservation} を満たし、場の方程式はこれと矛盾しない。すなわち $\nabla^\mu E_{\mu\nu}=0$ が恒等的に成り立つ。
+  \item 重力場が弱く物質がゆっくり動く極限で、ニュートンの重力理論を再現する。
+  \item 宇宙定数は $0$ とする。
+\end{enumerate}
+\end{myassm}
+4次元では、(E2)(E3) を満たす $E_{\mu\nu}$ は $aG_{\mu\nu}+b\,g_{\mu\nu}$（$a,b$ は定数）に限られる（ラヴロックの定理~\cite{lovelock1971}）。(E5) で $b=0$ とし、$a$ を $\kappa$ に吸収すると
+\begin{equation}
+\boxed{\;G_{\mu\nu}=R_{\mu\nu}-\frac12g_{\mu\nu}R=\kappa\,T_{\mu\nu},\qquad \kappa=\frac{8\pi G}{c^4}\;}
+\label{eq:ch01:einstein}
+\end{equation}
+を得る。これが\term{アインシュタイン方程式}{Einstein equation}である。$\kappa$ の値は (E4) から決まる（\S\ref{subsec:ch01:newton}）。
+\begin{note}
+\textbf{なぜ $R_{\mu\nu}=\kappa T_{\mu\nu}$ ではだめか}：\eqref{eq:ch01:contracted-bianchi} の計算より $\nabla^\mu R_{\mu\nu}=\frac12\partial_\nu R$。これが \eqref{eq:ch01:Tconservation} と両立するには $\partial_\nu R=0$、すなわち $R=\kappa T^\mu{}_\mu$ が時空全体で一定でなければならず、物質分布に不自然な制限がつく。$G_{\mu\nu}$ なら \eqref{eq:ch01:contracted-bianchi} により (E3) が自動的に満たされる。
+\end{note}
+
+\subsection{トレース反転形と真空の方程式}
+\eqref{eq:ch01:einstein} は
+\begin{equation}
+R_{\mu\nu}=\kappa\left(T_{\mu\nu}-\frac12g_{\mu\nu}T\right),\qquad T\equiv g^{\mu\nu}T_{\mu\nu}
+\label{eq:ch01:trace-reversed}
+\end{equation}
+と同値である。とくに\textbf{真空}（$T_{\mu\nu}=0$）では
+\begin{equation}
+\boxed{\;R_{\mu\nu}=0\;} \label{eq:ch01:vacuum}
+\end{equation}
+となる。シュワルツシルト解はこの方程式の解である。注意：$R_{\mu\nu}=0$ でも $R^\rho{}_{\sigma\mu\nu}\neq0$ でありうる。20成分のリーマンテンソルのうち、10成分のリッチテンソルが物質で決まり、残り10成分（ワイルテンソル）は真空中でも0とは限らない。真空中の重力場（潮汐力、\S\ref{sec:ch03:tidal}）はこの部分が担う。
+\begin{note}
+\eqref{eq:ch01:einstein} のトレースをとる。$g^{\mu\nu}g_{\mu\nu}=\delta^\mu{}_\mu=4$（4次元を使う）なので $R-2R=\kappa T$、すなわち $R=-\kappa T$。これを \eqref{eq:ch01:einstein} に戻すと $R_{\mu\nu}=\kappa T_{\mu\nu}+\frac12g_{\mu\nu}R=\kappa(T_{\mu\nu}-\frac12g_{\mu\nu}T)$。逆向きも同様。$T_{\mu\nu}=0$ なら右辺が $0$。
+\end{note}
+
+\subsection{作用原理（参考）}
+\eqref{eq:ch01:einstein} は作用
+\begin{equation}
+S=\frac{1}{2\kappa c}\int R\,\sqrt{-g}\,\diff^4x+S_{\mathrm m},\qquad
+T_{\mu\nu}\equiv-\frac{2c}{\sqrt{-g}}\frac{\delta S_{\mathrm m}}{\delta g^{\mu\nu}}
+\label{eq:ch01:EH}
+\end{equation}
+の $g^{\mu\nu}$ についての停留条件としても得られる（\term{アインシュタイン＝ヒルベルト作用}{Einstein--Hilbert action}）。以降の章では使わないので結果だけ挙げる。
+\begin{note}
+必要な公式は3つ。(1) $\delta\sqrt{-g}=-\frac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$（$\delta\ln|g|=g^{\mu\nu}\delta g_{\mu\nu}=-g_{\mu\nu}\delta g^{\mu\nu}$ から）。(2) $\delta R_{\mu\nu}=\nabla_\rho\delta\Gamma^\rho{}_{\nu\mu}-\nabla_\nu\delta\Gamma^\rho{}_{\rho\mu}$（局所慣性系で \eqref{eq:ch01:ricci-formula} を変分。$\delta\Gamma$ はテンソル）。したがって $g^{\mu\nu}\delta R_{\mu\nu}$ は全微分で、境界項として落ちる。(3) $\delta(\sqrt{-g}R)=\sqrt{-g}(R_{\mu\nu}-\frac12g_{\mu\nu}R)\delta g^{\mu\nu}+(\text{全微分})$。よって $\delta S=\int\sqrt{-g}\,[\frac{1}{2\kappa c}G_{\mu\nu}-\frac{1}{2c}T_{\mu\nu}]\delta g^{\mu\nu}\diff^4x=0$ から \eqref{eq:ch01:einstein}。
+\end{note}
+
+%================================================
+\section{測地線方程式と変分原理}\label{sec:ch01:geodesic}
+%================================================
+
+\begin{myassm}{自由落下}{geodesic}
+重力以外の力を受けない質点の世界線は時間的な測地線（以下で定義）である。光は、波長が時空の曲率の尺度よりも十分短い限り（幾何光学近似）、ヌル測地線に沿って進む。
+\end{myassm}
+これは等価原理の数学的な表現である。（ダストについては \eqref{eq:ch01:Tconservation} から導くこともできるが、ここでは仮定として置く。）
+
+\subsection{固有時間の停留としての測地線}
+2つの事象を結ぶ時間的な曲線のうち、固有時間を停留させるものを\term{測地線}{geodesic}と呼ぶ。作用を
+\begin{equation}
+S=-mc\int\diff\tau=-mc\int\sqrt{-g_{\mu\nu}(x)\dot x^\mu\dot x^\nu}\;\diff\lambda,\qquad \dot x^\mu\equiv\dv{x^\mu}{\lambda}
+\label{eq:ch01:particle-action}
+\end{equation}
+とし、オイラー–ラグランジュ方程式を立ててから $\lambda=\tau$ とおくと
+\begin{equation}
+\boxed{\;\dv[2]{x^\lambda}{\tau}+\Gamma^\lambda{}_{\mu\nu}\dv{x^\mu}{\tau}\dv{x^\nu}{\tau}=0\;}
+\label{eq:ch01:geodesic}
+\end{equation}
+を得る（\term{測地線方程式}{geodesic equation}）。\eqref{eq:ch01:Ddlambda} の記号では $Du^\lambda/\diff\tau=0$、つまり測地線は自分の接ベクトルを平行移動する曲線である。
+\begin{note}
+$L=-mc\sqrt{-g_{\alpha\beta}\dot x^\alpha\dot x^\beta}$ とすると
+$\partial L/\partial\dot x^\mu=mc\,g_{\mu\nu}\dot x^\nu/\sqrt{\cdots}$、$\partial L/\partial x^\mu=mc\,\frac12\partial_\mu g_{\alpha\beta}\dot x^\alpha\dot x^\beta/\sqrt{\cdots}$。
+変分をとった後で $\lambda=\tau$ とおくと $\sqrt{\cdots}=c$（\eqref{eq:ch01:unorm}）。オイラー–ラグランジュ方程式 $\dv{\tau}(\partial L/\partial\dot x^\mu)=\partial L/\partial x^\mu$ は
+\[
+\dv{\tau}(g_{\mu\nu}u^\nu)=\frac12\partial_\mu g_{\alpha\beta}u^\alpha u^\beta
+\ \Longrightarrow\
+g_{\mu\nu}\dot u^\nu+\partial_\alpha g_{\mu\beta}u^\alpha u^\beta-\frac12\partial_\mu g_{\alpha\beta}u^\alpha u^\beta=0 .
+\]
+第2項を $\frac12(\partial_\alpha g_{\mu\beta}+\partial_\beta g_{\mu\alpha})u^\alpha u^\beta$ と対称化し、$g^{\lambda\mu}$ を掛けると $\dot u^\lambda+\Gamma^\lambda{}_{\alpha\beta}u^\alpha u^\beta=0$。
+\end{note}
+
+\subsection{アフィンパラメータとラグランジアン $\tfrac12g\dot x\dot x$}\label{subsec:ch01:affine}
+実際の計算では、根号のない
+\begin{equation}
+\mathcal L=\frac12g_{\mu\nu}(x)\,\dot x^\mu\dot x^\nu \label{eq:ch01:Lagrangian}
+\end{equation}
+をラグランジアンとして使う方が便利である。そのオイラー–ラグランジュ方程式は
+\begin{equation}
+\ddot x^\lambda+\Gamma^\lambda{}_{\mu\nu}\dot x^\mu\dot x^\nu=0 \label{eq:ch01:geodesic-affine}
+\end{equation}
+で、\eqref{eq:ch01:geodesic} の $\tau$ を $\lambda$ に置き換えたものになる。この方程式を満たす $\lambda$ を\term{アフィンパラメータ}{affine parameter}と呼ぶ（$\lambda\to a\lambda+b$ の自由度しかない）。さらに
+\begin{itemize}
+  \item 解に沿って $\mathcal L$ は一定である。時間的測地線では $\lambda=\tau$ にとると $2\mathcal L=-c^2$。
+  \item 光（ヌル測地線）には固有時間がないので \eqref{eq:ch01:particle-action} は使えないが、\eqref{eq:ch01:Lagrangian} は $2\mathcal L=0$ として使える。
+\end{itemize}
+\begin{note}
+\eqref{eq:ch01:geodesic} の導出で $mc$ と $\sqrt{\cdots}$ を除けば同じ計算になる：$\dv{\lambda}(g_{\mu\nu}\dot x^\nu)=\frac12\partial_\mu g_{\alpha\beta}\dot x^\alpha\dot x^\beta$。
+$\mathcal L$ が一定であること：$\mathcal L$ は $\lambda$ をあらわに含まないので、「エネルギー関数」$\dot x^\mu\partial\mathcal L/\partial\dot x^\mu-\mathcal L$ が保存する。$\mathcal L$ は $\dot x$ の2次式なので $\dot x^\mu\partial\mathcal L/\partial\dot x^\mu=2\mathcal L$、よって保存量は $\mathcal L$ 自身。
+\end{note}
+
+\textbf{実用上のコツ：} オイラー–ラグランジュ方程式を $\ddot x^\lambda=\cdots$ の形に整理すれば、$\dot x^\mu\dot x^\nu$ の係数からクリストッフェル記号を読みとれる。ただし $\mu\neq\nu$ の項は和に $\Gamma^\lambda{}_{\mu\nu}$ と $\Gamma^\lambda{}_{\nu\mu}$ の2回現れるので、係数は $2\Gamma^\lambda{}_{\mu\nu}$ になる。
+\begin{note}
+例\ref{ex:polar}の平面極座標で確かめる。$\mathcal L=\frac12(\dot r^2+r^2\dot\theta^2)$。$r$ の方程式：$\ddot r-r\dot\theta^2=0$、よって $\Gamma^r{}_{\theta\theta}=-r$。$\theta$ の方程式：$\dv{\lambda}(r^2\dot\theta)=0$ より $\ddot\theta+\frac2r\dot r\dot\theta=0$、係数 $2/r=2\Gamma^\theta{}_{r\theta}$ なので $\Gamma^\theta{}_{r\theta}=1/r$。例\ref{ex:polar}と一致する。
+\end{note}
+
+\subsection{ニュートン極限}\label{subsec:ch01:newton}
+仮定\ref{asm:einstein}(E4) を使って、計量とニュートンのポテンシャル $\Phi$ の関係、および $\kappa$ の値を決める。
+
+\begin{myassm}{ニュートン極限}{newton}
+\begin{enumerate}[label=(N\arabic*)]
+  \item 弱い場：ある座標で $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$、$|h_{\mu\nu}|\ll1$ とし、$h$ の1次まで考える。
+  \item 静的：$h_{\mu\nu}$ は $x^0$ によらない。
+  \item 遅い運動：粒子の速さ $v\ll c$。物質は圧力が無視できるダスト（$p\ll\rho c^2$）で、ほぼ静止している。
+\end{enumerate}
+\end{myassm}
+
+\paragraph{測地線方程式から。}(N3) より $\diff x^i/\diff\tau\ll\diff x^0/\diff\tau\approx c$。\eqref{eq:ch01:geodesic} の空間成分では $\Gamma^i{}_{00}$ の項だけが残り、
+\begin{equation}
+\dv[2]{x^i}{t}\simeq-c^2\Gamma^i{}_{00}=\frac{c^2}{2}\partial_ih_{00}.
+\end{equation}
+これをニュートンの運動方程式 $\ddot{\bm x}=-\nabla\Phi$ と比べて
+\begin{equation}
+\boxed{\;g_{00}\simeq-\left(1+\frac{2\Phi}{c^2}\right)\;} \label{eq:ch01:g00Newton}
+\end{equation}
+（$\Phi\to0$ が平坦に対応するように積分定数を選んだ）。
+\begin{note}
+$\Gamma^i{}_{00}=\frac12\eta^{ij}(2\partial_0h_{j0}-\partial_jh_{00})=-\frac12\partial_ih_{00}$（(N2) で $\partial_0h=0$）。$\Gamma^i{}_{0j}u^0u^j$ や $\Gamma^i{}_{jk}u^ju^k$ は $v/c$ だけ小さいので落とす。$x^0$ 成分は $\diff^2x^0/\diff\tau^2=-2\Gamma^0{}_{0i}u^0u^i-\cdots$ で、$\Gamma^0{}_{00}=\frac12g^{00}\partial_0g_{00}=0$ より $\diff x^0/\diff\tau$ は主要項で一定、$\simeq c$。したがって $\diff^2x^i/\diff\tau^2\simeq\diff^2x^i/\diff t^2$。最後に $h_{00}=-2\Phi/c^2$ とすれば $\ddot x^i=-\partial_i\Phi$。
+\end{note}
+
+\paragraph{場の方程式から。}静的なダスト \eqref{eq:ch01:dust} では $T_{00}\simeq\rho c^2$、$T\simeq-\rho c^2$ なので、トレース反転形 \eqref{eq:ch01:trace-reversed} の $00$ 成分は
+\begin{equation}
+R_{00}\simeq\frac{\kappa}{2}\rho c^2 .
+\end{equation}
+一方 (N1)(N2) のもとで $R_{00}\simeq-\frac12\nabla^2h_{00}=\nabla^2\Phi/c^2$。ポアソン方程式 $\nabla^2\Phi=4\pi G\rho$ を再現するには
+\begin{equation}
+\kappa=\frac{8\pi G}{c^4}. \label{eq:ch01:kappa}
+\end{equation}
+\begin{note}
+$u^\mu\simeq(c,\bm 0)$ なので $T^{00}=\rho c^2$、$T_{00}=\eta_{0\alpha}\eta_{0\beta}T^{\alpha\beta}=\rho c^2$、$T=\eta_{00}T^{00}=-\rho c^2$（$h$ の補正は $\rho h$ の2次の小ささなので落とす）。$T_{00}-\frac12g_{00}T=\rho c^2-\frac12(-1)(-\rho c^2)=\frac12\rho c^2$。
+$R_{00}$：\eqref{eq:ch01:ricci-formula} で $\Gamma\Gamma$ の項は $h$ の2次、$\partial_0$ は0なので $R_{00}\simeq\partial_i\Gamma^i{}_{00}=-\frac12\partial_i\partial_ih_{00}$。$h_{00}=-2\Phi/c^2$ を代入して $R_{00}=\nabla^2\Phi/c^2$。よって $\nabla^2\Phi=\frac{\kappa}{2}\rho c^4$、これが $4\pi G\rho$ に等しい。
+\end{note}
+
+\eqref{eq:ch01:g00Newton} は第2章でシュワルツシルト解の積分定数を質量と結びつけるのに使う（\S\ref{sec:ch02:newton}）。

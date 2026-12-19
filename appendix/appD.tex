@@ -1,0 +1,16 @@
+\chapter{参考文献}\label{app:D}
+
+\section*{文献案内}
+\begin{itemize}
+  \item 第1章（一般相対論の準備）：Carroll~\cite{carroll} 第2--4章、Wald~\cite{wald} 第3--4章。ラヴロックの定理は \cite{lovelock1971}。
+  \item 第2章（シュワルツシルト解）：原論文 \cite{schwarzschild1916}。導出は Carroll~\cite{carroll} \S5.2、球対称性の扱いは Wald~\cite{wald} \S6.1、バーコフの定理は \cite{birkhoff1923} と Carroll~\cite{carroll} \S5.2。
+  \item 第3章（シュワルツシルト時空の物理）：Hartle~\cite{hartle} 第6・9章、Schutz~\cite{schutz} 第10--11章、MTW~\cite{mtw} 第31章。GPS は \cite{ashby2003}、重力赤方偏移の実験は \cite{pound1960}。
+\end{itemize}
+
+\begingroup
+% thebibliography が出す \chapter* と目次項目を抑制し、この付録の中に文献表を置く
+\renewcommand{\chapter}[2]{}
+\renewcommand{\addcontentsline}[3]{}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup

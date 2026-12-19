@@ -1,0 +1,34 @@
+\chapter{幾何学単位系と SI 単位系}\label{app:C}
+
+第3章までは $G$ と $c$ をすべて残した。第4章以降の計算では、式を簡潔にするために\term{幾何学単位系}{geometrized units} $G=c=1$ を使うことがある。
+
+\section{換算の規則}
+$G=c=1$ とすると、質量・時間・長さがすべて長さの単位で測られる：
+\begin{equation}
+\text{質量 }M\ \longleftrightarrow\ \text{長さ }\frac{GM}{c^2},\qquad
+\text{時間 }t\ \longleftrightarrow\ \text{長さ }ct .
+\end{equation}
+幾何学単位系の式を SI に戻すには、各項の次元が合うように $G$ と $c$ を補えばよい。実用上は「$M$ を $GM/c^2$ に、$t$ を $ct$ に置き換える」と覚えておけば足りる。たとえば
+\[
+\diff s^2=-\left(1-\frac{2M}{r}\right)\diff t^2+\cdots
+\quad\longrightarrow\quad
+\diff s^2=-\left(1-\frac{2GM}{c^2r}\right)c^2\diff t^2+\cdots .
+\]
+
+\section{よく使う値}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+量 & SI での値 & 幾何学単位系 \\
+\midrule
+$c$ & $2.998\times10^{8}\,\mathrm{m/s}$ & $1$ \\
+$G$ & $6.674\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$ & $1$ \\
+$\Msun$ & $1.989\times10^{30}\,\mathrm{kg}$ & $G\Msun/c^2=1.477\,\mathrm{km}$ \\
+ & & $G\Msun/c^3=4.93\,\mu\mathrm{s}$ \\
+$M_\oplus$ & $5.972\times10^{24}\,\mathrm{kg}$ & $GM_\oplus/c^2=4.44\,\mathrm{mm}$ \\
+$1\,\mathrm{s}$ & & $2.998\times10^8\,\mathrm{m}$ \\
+\bottomrule
+\end{tabular}
+\caption{幾何学単位系との換算。シュワルツシルト半径の例は表\ref{tab:ch02:rs}。}
+\end{table}

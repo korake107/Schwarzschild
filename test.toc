@@ -1,0 +1,109 @@
+\contentsline {chapter}{はじめに}{ii}{chapter*.1}%
+\contentsline {chapter}{\numberline {第1章}一般相対論の準備}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}計量と固有時間}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}座標変換とテンソル}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}時間的・ヌル・空間的}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}固有時間}{3}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2}共変微分とクリストッフェル記号}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}偏微分はテンソルにならない}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}共変微分}{4}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}レヴィ＝チヴィタ接続}{4}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}平行移動}{5}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}リーマン曲率とリッチテンソル}{5}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}リーマンテンソル}{5}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}局所慣性系と自由度の数え上げ}{6}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}対称性}{6}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}リッチテンソルとスカラー曲率}{7}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.5}第2ビアンキ恒等式}{7}{subsection.1.3.5}%
+\contentsline {section}{\numberline {1.4}アインシュタイン方程式}{7}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}エネルギー運動量テンソル}{7}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}場の方程式の決定}{8}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}トレース反転形と真空の方程式}{8}{subsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.4.4}作用原理（参考）}{8}{subsection.1.4.4}%
+\contentsline {section}{\numberline {1.5}測地線方程式と変分原理}{9}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}固有時間の停留としての測地線}{9}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}アフィンパラメータとラグランジアン $\tfrac 12g\dot x\dot x$}{9}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}ニュートン極限}{10}{subsection.1.5.3}%
+\contentsline {paragraph}{測地線方程式から。}{10}{section*.5}%
+\contentsline {paragraph}{場の方程式から。}{10}{section*.6}%
+\contentsline {chapter}{\numberline {第2章}シュワルツシルト解の導出}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}球対称時空と計量の仮定}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}段階1：球対称性}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}段階2：面積半径}{12}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}段階3：静的であること}{12}{subsection.2.1.3}%
+\contentsline {paragraph}{時間に依存する場合。}{12}{section*.7}%
+\contentsline {section}{\numberline {2.2}リッチテンソルの計算}{12}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}クリストッフェル記号}{13}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}リッチテンソル}{13}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}アインシュタインテンソルの $00$ 成分}{14}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}真空アインシュタイン方程式の求解}{14}{section.2.3}%
+\contentsline {paragraph}{手順1：$\alpha +\beta $ は定数。}{14}{section*.14}%
+\contentsline {paragraph}{手順2：(iii) を解く。}{14}{section*.15}%
+\contentsline {paragraph}{手順3：残りの方程式の確認。}{15}{section*.16}%
+\contentsline {paragraph}{注意（適用範囲）。}{15}{section*.17}%
+\contentsline {section}{\numberline {2.4}ニュートン極限と質量の同定}{15}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}遠方での比較}{15}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}代表的な値}{16}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}星の内部の質量との関係（補足）}{16}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}バーコフの定理}{17}{section.2.5}%
+\contentsline {paragraph}{証明。}{17}{section*.18}%
+\contentsline {paragraph}{帰結。}{17}{section*.19}%
+\contentsline {chapter}{\numberline {第3章}シュワルツシルト時空の物理}{18}{chapter.3}%
+\contentsline {section}{\numberline {3.1}重力による時間の遅れ}{18}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}静止観測者}{18}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}静止し続けるのに必要な加速度}{19}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}例：GPS 衛星の時計}{19}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}重力赤方偏移}{19}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}導出}{20}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}時間の遅れとの関係}{20}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}赤方偏移パラメータと弱い場の極限}{21}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}空間的距離と面積半径}{21}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}空間の計量}{21}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}動径方向の固有距離}{21}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}埋め込み図}{22}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}曲率不変量と潮汐力}{22}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}曲率不変量}{22}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}正規直交基底でのリーマンテンソル}{23}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}測地線偏差の方程式}{23}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}シュワルツシルト時空の潮汐力}{24}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}地平面での潮汐力の大きさ}{24}{subsection.3.4.5}%
+\contentsline {chapter}{\numberline {第4章}質点と光の測地線}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Killing ベクトルと保存量}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}動径方向の運動}{25}{section.4.2}%
+\contentsline {section}{\numberline {4.3}有効ポテンシャル}{25}{section.4.3}%
+\contentsline {section}{\numberline {4.4}円軌道と安定性}{25}{section.4.4}%
+\contentsline {section}{\numberline {4.5}最内安定円軌道（ISCO）}{25}{section.4.5}%
+\contentsline {section}{\numberline {4.6}光子球と光の軌道}{25}{section.4.6}%
+\contentsline {chapter}{\numberline {第5章}一般相対論の古典的検証}{26}{chapter.5}%
+\contentsline {section}{\numberline {5.1}水星の近日点移動}{26}{section.5.1}%
+\contentsline {section}{\numberline {5.2}光の重力偏向}{26}{section.5.2}%
+\contentsline {section}{\numberline {5.3}シャピロ時間遅延}{26}{section.5.3}%
+\contentsline {chapter}{\numberline {第6章}座標特異点と事象の地平面}{27}{chapter.6}%
+\contentsline {section}{\numberline {6.1}$r=2GM/c^2$ における問題}{27}{section.6.1}%
+\contentsline {section}{\numberline {6.2}曲率特異点 $r=0$}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}トータス座標}{27}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Eddington--Finkelstein 座標}{27}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Kruskal--Szekeres 座標}{27}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Penrose 図と因果構造}{27}{section.6.6}%
+\contentsline {chapter}{\numberline {第7章}ブラックホールの熱力学}{28}{chapter.7}%
+\contentsline {section}{\numberline {7.1}表面重力}{28}{section.7.1}%
+\contentsline {section}{\numberline {7.2}ブラックホールの面積}{28}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Bekenstein--Hawking エントロピー}{28}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Hawking 温度と蒸発}{28}{section.7.4}%
+\contentsline {chapter}{\numberline {第8章}演習問題と解答}{29}{chapter.8}%
+\contentsline {section}{\numberline {8.1}計量と接続の計算}{29}{section.8.1}%
+\contentsline {section}{\numberline {8.2}真空解の導出}{29}{section.8.2}%
+\contentsline {section}{\numberline {8.3}測地線と有効ポテンシャル}{29}{section.8.3}%
+\contentsline {section}{\numberline {8.4}ISCO と光子球の導出}{29}{section.8.4}%
+\contentsline {section}{\numberline {8.5}座標変換と地平面の解析}{29}{section.8.5}%
+\contentsline {chapter}{\numberline {付録A}テンソル計算の公式}{30}{appendix.A}%
+\contentsline {chapter}{\numberline {付録B}シュワルツシルト計量の接続・曲率成分}{31}{appendix.B}%
+\contentsline {section}{\numberline {B.1}クリストッフェル記号}{31}{section.B.1}%
+\contentsline {section}{\numberline {B.2}リーマンテンソル（座標成分）}{31}{section.B.2}%
+\contentsline {section}{\numberline {B.3}正規直交基底での成分}{32}{section.B.3}%
+\contentsline {section}{\numberline {B.4}検算：リッチテンソルが0になること}{32}{section.B.4}%
+\contentsline {section}{\numberline {B.5}クレッチマン・スカラー}{32}{section.B.5}%
+\contentsline {chapter}{\numberline {付録C}幾何学単位系と SI 単位系}{33}{appendix.C}%
+\contentsline {section}{\numberline {C.1}換算の規則}{33}{section.C.1}%
+\contentsline {section}{\numberline {C.2}よく使う値}{33}{section.C.2}%
+\contentsline {chapter}{\numberline {付録D}参考文献}{34}{appendix.D}%

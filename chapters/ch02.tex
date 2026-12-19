@@ -1,0 +1,364 @@
+\chapter{シュワルツシルト解の導出}\label{ch:ch02}
+
+\begin{prereq}
+第\ref{ch:ch01}章。
+\end{prereq}
+
+この章では、球対称な星の外側の重力場を表すシュワルツシルト解を、真空のアインシュタイン方程式 $R_{\mu\nu}=0$（\eqref{eq:ch01:vacuum}）から導く。どの段階でどの仮定を使ったかを明示するため、仮定\ref{asm:schw}の各項目 (S1)--(S6) に番号で言及しながら進める。最後の\S\ref{sec:ch02:birkhoff}では、仮定のうち「静的」(S3) が実は不要であること（バーコフの定理）を示す。
+
+%================================================
+\section{球対称時空と計量の仮定}\label{sec:ch02:ansatz}
+%================================================
+
+\begin{myassm}{シュワルツシルト解の仮定}{schw}
+\begin{enumerate}[label=(S\arabic*)]
+  \item \textbf{真空}：考える領域で $T_{\mu\nu}=0$。たとえば星の表面より外側。
+  \item \textbf{球対称}：時空は回転群 $SO(3)$ の作用で不変（計量を保つ変換＝等長変換として作用）であり、各点を通る軌道は2次元球面である。
+  \item \textbf{静的}：時間並進の対称性があり、さらに時間反転 $t\to-t$ でも計量が不変である。
+  \item \textbf{漸近平坦}：$r\to\infty$ で計量はミンコフスキー計量 \eqref{eq:ch01:flat-spherical} に近づく。
+  \item \textbf{宇宙定数なし}：仮定\ref{asm:einstein}(E5)。
+  \item \textbf{面積半径が座標として使える}：対称性の軌道である球面の面積を $4\pi r^2$ と書いて $r$ を定めたとき、考える領域で $\partial_\mu r\neq0$ かつ $\partial_\mu r$ は空間的である。
+\end{enumerate}
+\end{myassm}
+(S1)(S5) から、解くべき方程式は $R_{\mu\nu}=0$ である。(S3) は\S\ref{sec:ch02:birkhoff}で外す。(S6) は $r>\rs$ で成り立ち、$r<\rs$ では $\partial_\mu r$ が時間的になって破れる（第6章）。
+
+以下、3段階で計量の形を絞り込む。
+
+\subsection{段階1：球対称性}
+(S2) から、適当な座標 $(x^0,x^1,\theta,\phi)$ をとると
+\begin{equation}
+\diff s^2=g_{ab}(x^0,x^1)\,\diff x^a\diff x^b+R(x^0,x^1)^2\,\diff\Omega^2\qquad(a,b=0,1)
+\label{eq:ch02:step1}
+\end{equation}
+と書ける。$(\theta,\phi)$ は軌道球面上の通常の角度で、$\diff x^a\diff\theta$ や $\diff x^a\diff\phi$ の交差項はなく、球面部分は丸い球面の計量 $\diff\Omega^2$ の $R^2$ 倍である。
+\begin{note}
+\textbf{交差項がないこと}：固定した $a$ について $g_{a\theta}\diff\theta+g_{a\phi}\diff\phi$ は、軌道球面上の1形式（ベクトル場と同じこと）を定める。これは $SO(3)$ で不変でなければならない。球面上の点 $q$ を止める回転（$q$ を軸とする回転）は $q$ での接平面を回すので、不変なベクトルは $q$ で $0$ しかありえない。$q$ は任意なので交差項は $0$。
+\textbf{球面部分}：同様に、球面上の対称2階テンソル $g_{AB}$（$A,B=\theta,\phi$）は $q$ での接平面の回転で不変でなければならない。2次元で回転不変な対称行列は単位行列の定数倍だけなので、$g_{AB}$ は丸い計量の定数倍（軌道ごとに異なってよい）＝$R^2\diff\Omega^2$。
+\textbf{座標のとり方}：各軌道球面に直交する2次元面に沿って角度 $(\theta,\phi)$ を一定に保つように、異なる球面上の点の角度をそろえる。詳しくは \cite{wald} \S6.1、\cite{carroll} \S5.2。
+\end{note}
+
+\subsection{段階2：面積半径}
+軌道球面の面積は $4\pi R^2$ なので、$R$ は「面積で定義した半径」である。(S6) より $R$ を座標の1つにとれる。これを $r$ と書く：
+\begin{equation}
+r\equiv R,\qquad \text{軌道球面の面積}=4\pi r^2,\quad\text{赤道の円周}=2\pi r.
+\label{eq:ch02:areal}
+\end{equation}
+$r$ は「中心からの距離」ではない（そもそも中心が時空に含まれるとは限らない）。距離との違いは\S\ref{sec:ch03:distance}で調べる。もう1つの座標を $x^0=ct$ と書く。
+
+\subsection{段階3：静的であること}
+$(t,r)$ 部分の計量は一般に $-A\,c^2\diff t^2+2C\,c\,\diff t\,\diff r+B\,\diff r^2$ と書ける。(S3) の時間並進対称性より $A,B,C$ は $t$ によらず、時間反転不変性より $C=0$。$g_{tt}<0$, $g_{rr}>0$（(S4) から遠方でそうであり、(S6) の領域でその符号が保たれる）なので、指数関数で書いて
+\begin{equation}
+\boxed{\;\diff s^2=-\ee^{2\alpha(r)}c^2\diff t^2+\ee^{2\beta(r)}\diff r^2+r^2\diff\Omega^2\;}
+\label{eq:ch02:ansatz}
+\end{equation}
+とおく。未知関数は $\alpha(r)$ と $\beta(r)$ の2つである。
+\begin{note}
+\textbf{時間反転がなくても $C=0$ にできる}：時間並進だけを仮定し $A,B,C$ が $r$ だけの関数のとき、$ct=ct'-h(r)$ とおくと
+$-A(c\,\diff t'-h'\diff r)^2+2C(c\,\diff t'-h'\diff r)\diff r+B\,\diff r^2
+=-Ac^2\diff t'^2+2(Ah'+C)c\,\diff t'\diff r+(B-Ah'^2-2Ch')\diff r^2$。
+$h'=-C/A$ と選べば交差項が消える。つまり球対称性のもとでは「定常」から自動的に「静的」が従う。
+\end{note}
+
+\paragraph{時間に依存する場合。}\S\ref{sec:ch02:birkhoff}のために、(S3) を仮定しない形も用意しておく。(S2)(S6) だけから、$(t,r)$ 部分を対角にする時間座標 $t$ がとれて
+\begin{equation}
+\diff s^2=-\ee^{2\alpha(t,r)}c^2\diff t^2+\ee^{2\beta(t,r)}\diff r^2+r^2\diff\Omega^2 .
+\label{eq:ch02:ansatz-t}
+\end{equation}
+\begin{note}
+2次元の $(x^0,x^1)$ 部分で $r$ を座標の1つにとったとき、もう1つの座標 $t$ を「$t$ 一定の曲線が $\partial_\mu r$ に沿う」ように、すなわち $g^{ab}\partial_at\,\partial_br=0$ となるように選ぶ。これは $t$ についての1階の線形偏微分方程式で、局所的に解ける。このとき $g^{tr}=0$、したがって $g_{tr}=0$。
+\end{note}
+
+%================================================
+\section{リッチテンソルの計算}\label{sec:ch02:ricci}
+%================================================
+
+\eqref{eq:ch02:ansatz-t} についてリッチテンソルを計算する（静的な場合 \eqref{eq:ch02:ansatz} は時間微分を $0$ にすればよい）。座標を $(x^0,x^1,x^2,x^3)=(ct,r,\theta,\phi)$ とし、
+\[
+\dot\alpha\equiv\partial_0\alpha=\frac1c\pdv{\alpha}{t},\qquad \alpha'\equiv\pdv{\alpha}{r}
+\]
+と書く（$\beta$ も同様）。計量の成分は
+\begin{equation}
+g_{00}=-\ee^{2\alpha},\quad g_{11}=\ee^{2\beta},\quad g_{22}=r^2,\quad g_{33}=r^2\sin^2\theta,\qquad
+\sqrt{-g}=\ee^{\alpha+\beta}r^2\sin\theta .
+\label{eq:ch02:components}
+\end{equation}
+
+\subsection{クリストッフェル記号}
+計量は対角なので \eqref{eq:ch01:diagGamma} が使える。$0$ でない成分は（下の2つの添字の入れ替えを除いて）次の12個：
+\begin{equation}
+\begin{aligned}
+&\Gamma^0{}_{00}=\dot\alpha, && \Gamma^0{}_{01}=\alpha', && \Gamma^0{}_{11}=\ee^{2(\beta-\alpha)}\dot\beta,\\
+&\Gamma^1{}_{00}=\ee^{2(\alpha-\beta)}\alpha', && \Gamma^1{}_{01}=\dot\beta, && \Gamma^1{}_{11}=\beta',\\
+&\Gamma^1{}_{22}=-r\,\ee^{-2\beta}, && \Gamma^1{}_{33}=-r\sin^2\theta\,\ee^{-2\beta}, && \\
+&\Gamma^2{}_{12}=\frac1r, && \Gamma^2{}_{33}=-\sin\theta\cos\theta, && \\
+&\Gamma^3{}_{13}=\frac1r, && \Gamma^3{}_{23}=\cot\theta . &&
+\end{aligned}
+\label{eq:ch02:christoffel}
+\end{equation}
+\begin{note}
+\eqref{eq:ch01:diagGamma} の3つの型に分けて計算する（和はとらない）。
+\textbf{型1} $\Gamma^\lambda{}_{\lambda\lambda}=\partial_\lambda\ln\sqrt{|g_{\lambda\lambda}|}$：$\ln\sqrt{|g_{00}|}=\alpha$ より $\Gamma^0{}_{00}=\partial_0\alpha=\dot\alpha$。$\Gamma^1{}_{11}=\partial_1\beta=\beta'$。$g_{22},g_{33}$ は $\theta,\phi$ についてそれぞれ $\partial_2 g_{22}=0$、$\partial_3g_{33}=0$ なので $\Gamma^2{}_{22}=\Gamma^3{}_{33}=0$。
+\textbf{型2} $\Gamma^\lambda{}_{\lambda\mu}=\partial_\mu\ln\sqrt{|g_{\lambda\lambda}|}$：$\Gamma^0{}_{01}=\partial_1\alpha=\alpha'$、$\Gamma^1{}_{10}=\partial_0\beta=\dot\beta$、$\Gamma^2{}_{21}=\partial_r\ln r=1/r$、$\Gamma^3{}_{31}=\partial_r\ln(r\sin\theta)=1/r$、$\Gamma^3{}_{32}=\partial_\theta\ln(r\sin\theta)=\cot\theta$。その他（$\Gamma^0{}_{02}$ など）は $0$。
+\textbf{型3} $\Gamma^\lambda{}_{\mu\mu}=-\partial_\lambda g_{\mu\mu}/(2g_{\lambda\lambda})$：
+$\Gamma^0{}_{11}=-\partial_0(\ee^{2\beta})/(2\cdot(-\ee^{2\alpha}))=\ee^{2\beta-2\alpha}\dot\beta$；
+$\Gamma^1{}_{00}=-\partial_1(-\ee^{2\alpha})/(2\ee^{2\beta})=\ee^{2\alpha-2\beta}\alpha'$；
+$\Gamma^1{}_{22}=-\partial_r(r^2)/(2\ee^{2\beta})=-r\ee^{-2\beta}$；$\Gamma^1{}_{33}=-r\sin^2\theta\,\ee^{-2\beta}$；
+$\Gamma^2{}_{33}=-\partial_\theta(r^2\sin^2\theta)/(2r^2)=-\sin\theta\cos\theta$。
+$\Gamma^0{}_{22}$ などは $g_{22}$ が $t$ によらないので $0$。
+\end{note}
+
+縮約 $\Gamma^\rho{}_{\rho\mu}$ は \eqref{eq:ch01:trGamma} と \eqref{eq:ch02:components} から
+\begin{equation}
+\Gamma^\rho{}_{\rho0}=\dot\alpha+\dot\beta,\qquad \Gamma^\rho{}_{\rho1}=\alpha'+\beta'+\frac2r,\qquad \Gamma^\rho{}_{\rho2}=\cot\theta,\qquad \Gamma^\rho{}_{\rho3}=0 .
+\label{eq:ch02:trGamma}
+\end{equation}
+（\eqref{eq:ch02:christoffel} の該当成分を足しても同じ結果になり、検算になる。）
+
+\subsection{リッチテンソル}
+公式 \eqref{eq:ch01:ricci-formula}
+\[
+R_{\mu\nu}=\underbrace{\partial_\rho\Gamma^\rho{}_{\mu\nu}}_{\text{(A)}}\underbrace{-\partial_\nu\Gamma^\rho{}_{\rho\mu}}_{\text{(B)}}
+\underbrace{+\Gamma^\rho{}_{\rho\lambda}\Gamma^\lambda{}_{\mu\nu}}_{\text{(C)}}\underbrace{-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\rho\mu}}_{\text{(D)}}
+\]
+に \eqref{eq:ch02:christoffel}, \eqref{eq:ch02:trGamma} を代入すると、$0$ でない成分は
+\begin{myres}{球対称計量 \eqref{eq:ch02:ansatz-t} のリッチテンソル}{ricci}
+\begin{align}
+R_{00}&=\ee^{2(\alpha-\beta)}\left[\alpha''+\alpha'^2-\alpha'\beta'+\frac{2\alpha'}{r}\right]-\ddot\beta-\dot\beta^2+\dot\alpha\dot\beta, \label{eq:ch02:R00}\\
+R_{01}&=\frac{2\dot\beta}{r}, \label{eq:ch02:R01}\\
+R_{11}&=-\alpha''-\alpha'^2+\alpha'\beta'+\frac{2\beta'}{r}+\ee^{2(\beta-\alpha)}\left[\ddot\beta+\dot\beta^2-\dot\alpha\dot\beta\right], \label{eq:ch02:R11}\\
+R_{22}&=\ee^{-2\beta}\left[r(\beta'-\alpha')-1\right]+1,\qquad R_{33}=\sin^2\theta\,R_{22}. \label{eq:ch02:R22}
+\end{align}
+\end{myres}
+
+各成分の計算を注に示す。$\rho,\lambda$ の和は $\Gamma$ が $0$ でない組だけを拾えばよい。
+
+\begin{note}
+\textbf{$R_{00}$}：
+(A) $\partial_0\Gamma^0{}_{00}+\partial_1\Gamma^1{}_{00}=\ddot\alpha+\ee^{2(\alpha-\beta)}(\alpha''+2\alpha'^2-2\alpha'\beta')$。
+(B) $-\partial_0(\dot\alpha+\dot\beta)=-\ddot\alpha-\ddot\beta$。
+(C) $\lambda=0$：$(\dot\alpha+\dot\beta)\dot\alpha$；$\lambda=1$：$(\alpha'+\beta'+\frac2r)\ee^{2(\alpha-\beta)}\alpha'$。
+(D) $-[\Gamma^0{}_{00}\Gamma^0{}_{00}+\Gamma^0{}_{01}\Gamma^1{}_{00}+\Gamma^1{}_{00}\Gamma^0{}_{01}+\Gamma^1{}_{01}\Gamma^1{}_{01}]=-\dot\alpha^2-2\ee^{2(\alpha-\beta)}\alpha'^2-\dot\beta^2$。
+（$\rho,\lambda\in\{2,3\}$ の組は $\Gamma^2{}_{0\lambda}=\Gamma^3{}_{0\lambda}=0$ なので寄与しない。）
+足すと、$\ee^{2(\alpha-\beta)}$ の係数は $\alpha''+2\alpha'^2-2\alpha'\beta'+\alpha'^2+\alpha'\beta'+2\alpha'/r-2\alpha'^2=\alpha''+\alpha'^2-\alpha'\beta'+2\alpha'/r$、残りは $\ddot\alpha-\ddot\alpha-\ddot\beta+\dot\alpha^2+\dot\alpha\dot\beta-\dot\alpha^2-\dot\beta^2$。これが \eqref{eq:ch02:R00}。
+\end{note}
+
+\begin{note}
+\textbf{$R_{01}$}：
+(A) $\partial_0\Gamma^0{}_{01}+\partial_1\Gamma^1{}_{01}=\dot\alpha'+\dot\beta'$。
+(B) $-\partial_1(\dot\alpha+\dot\beta)=-\dot\alpha'-\dot\beta'$。
+(C) $\Gamma^\rho{}_{\rho0}\Gamma^0{}_{01}+\Gamma^\rho{}_{\rho1}\Gamma^1{}_{01}=(\dot\alpha+\dot\beta)\alpha'+(\alpha'+\beta'+\frac2r)\dot\beta$。
+(D) $-[\Gamma^0{}_{00}\Gamma^0{}_{01}+\Gamma^0{}_{01}\Gamma^1{}_{01}+\Gamma^1{}_{00}\Gamma^0{}_{11}+\Gamma^1{}_{01}\Gamma^1{}_{11}]=-[\dot\alpha\alpha'+\alpha'\dot\beta+\alpha'\dot\beta+\dot\beta\beta']$
+（3項目は $\ee^{2(\alpha-\beta)}\alpha'\cdot\ee^{2(\beta-\alpha)}\dot\beta=\alpha'\dot\beta$）。
+合計 $2\dot\beta/r$。
+\end{note}
+
+\begin{note}
+\textbf{$R_{11}$}：
+(A) $\partial_0\Gamma^0{}_{11}+\partial_1\Gamma^1{}_{11}=\ee^{2(\beta-\alpha)}(\ddot\beta+2\dot\beta^2-2\dot\alpha\dot\beta)+\beta''$。
+(B) $-\partial_1(\alpha'+\beta'+\frac2r)=-\alpha''-\beta''+\frac{2}{r^2}$。
+(C) $\Gamma^\rho{}_{\rho0}\Gamma^0{}_{11}+\Gamma^\rho{}_{\rho1}\Gamma^1{}_{11}=(\dot\alpha+\dot\beta)\ee^{2(\beta-\alpha)}\dot\beta+(\alpha'+\beta'+\frac2r)\beta'$。
+(D) $-[(\Gamma^0{}_{01})^2+\Gamma^0{}_{11}\Gamma^1{}_{01}+\Gamma^1{}_{10}\Gamma^0{}_{11}+(\Gamma^1{}_{11})^2+(\Gamma^2{}_{12})^2+(\Gamma^3{}_{13})^2]
+=-[\alpha'^2+2\ee^{2(\beta-\alpha)}\dot\beta^2+\beta'^2+\frac{2}{r^2}]$。
+足すと $\beta''$ と $2/r^2$ が消え、$-\alpha''-\alpha'^2+\alpha'\beta'+2\beta'/r+\ee^{2(\beta-\alpha)}(\ddot\beta+\dot\beta^2-\dot\alpha\dot\beta)$。
+\end{note}
+
+\begin{note}
+\textbf{$R_{22}$}（例\ref{ex:sphere}と同じ型の計算）：
+(A) $\partial_1\Gamma^1{}_{22}=\partial_r(-r\ee^{-2\beta})=-\ee^{-2\beta}+2r\beta'\ee^{-2\beta}$。
+(B) $-\partial_2\Gamma^\rho{}_{\rho2}=-\partial_\theta\cot\theta=\frac{1}{\sin^2\theta}$。
+(C) $\Gamma^\rho{}_{\rho1}\Gamma^1{}_{22}=-(\alpha'+\beta'+\frac2r)r\ee^{-2\beta}$。
+(D) $-[\Gamma^1{}_{22}\Gamma^2{}_{21}+\Gamma^2{}_{21}\Gamma^1{}_{22}+(\Gamma^3{}_{23})^2]=2\ee^{-2\beta}-\cot^2\theta$。
+足すと $\ee^{-2\beta}(-1+2r\beta'-r\alpha'-r\beta'-2+2)+\frac{1}{\sin^2\theta}-\cot^2\theta=\ee^{-2\beta}(r\beta'-r\alpha'-1)+1$。
+\textbf{$R_{33}$}：同様に計算すると $\sin^2\theta R_{22}$。これは球対称性からも分かる（\S\ref{sec:ch02:ansatz} 段階1の注と同じ議論で、$R_{AB}$ は丸い計量に比例する）。
+\textbf{他の成分が0であること}：$R_{a2},R_{a3}$（$a=0,1$）と $R_{23}$ は、段階1の注と同じ理由（球面上に不変な1形式はなく、不変な対称テンソルは丸い計量に比例）で0。直接計算でも、たとえば $R_{12}=\partial_2\Gamma^2{}_{12}+\Gamma^\rho{}_{\rho2}\Gamma^2{}_{12}-\Gamma^3{}_{23}\Gamma^3{}_{31}=0+\frac{\cot\theta}{r}-\frac{\cot\theta}{r}=0$。
+\end{note}
+
+\subsection{アインシュタインテンソルの $00$ 成分}
+静的な場合（$\dot\alpha=\dot\beta=0$）、後の\S\ref{sec:ch02:newton}で使うので $G^0{}_0$ も求めておく：
+\begin{equation}
+G^0{}_0=-\frac{1}{r^2}\dv{r}\left[r\left(1-\ee^{-2\beta}\right)\right]. \label{eq:ch02:G00}
+\end{equation}
+$\alpha$ を含まないことに注意。
+\begin{note}
+静的な場合のスカラー曲率は $R=g^{00}R_{00}+g^{11}R_{11}+2g^{22}R_{22}$
+$=-2\ee^{-2\beta}[\alpha''+\alpha'^2-\alpha'\beta'+\frac{2(\alpha'-\beta')}{r}+\frac{1}{r^2}]+\frac{2}{r^2}$。
+$G^0{}_0=g^{00}R_{00}-\frac12R=-\ee^{-2\beta}[\alpha''+\alpha'^2-\alpha'\beta'+\frac{2\alpha'}{r}]+\ee^{-2\beta}[\alpha''+\alpha'^2-\alpha'\beta'+\frac{2(\alpha'-\beta')}{r}+\frac1{r^2}]-\frac1{r^2}$
+$=\ee^{-2\beta}(\frac{1}{r^2}-\frac{2\beta'}{r})-\frac{1}{r^2}$。
+一方 $\dv{r}[r(1-\ee^{-2\beta})]=1-\ee^{-2\beta}+2r\beta'\ee^{-2\beta}$ なので、$-1/r^2$ 倍すると一致する。
+\end{note}
+
+%================================================
+\section{真空アインシュタイン方程式の求解}\label{sec:ch02:solve}
+%================================================
+
+静的な計量 \eqref{eq:ch02:ansatz} について $R_{\mu\nu}=0$ を解く。\eqref{eq:ch02:R00}--\eqref{eq:ch02:R22} で時間微分を0にすると、方程式は
+\begin{align}
+\ee^{2(\alpha-\beta)}\left[\alpha''+\alpha'^2-\alpha'\beta'+\frac{2\alpha'}{r}\right]&=0, \tag{i}\\
+-\alpha''-\alpha'^2+\alpha'\beta'+\frac{2\beta'}{r}&=0, \tag{ii}\\
+\ee^{-2\beta}\left[r(\beta'-\alpha')-1\right]+1&=0 \tag{iii}
+\end{align}
+の3つ（$R_{01}=0$ は自動的に成り立つ）。
+
+\paragraph{手順1：$\alpha+\beta$ は定数。}$\ee^{2(\beta-\alpha)}\times$(i)$+$(ii) を作ると
+\begin{equation}
+\frac{2}{r}(\alpha'+\beta')=0\quad\Longrightarrow\quad \alpha+\beta=\text{const}.
+\end{equation}
+(S4) より $r\to\infty$ で $\alpha,\beta\to0$ なので、定数は0：
+\begin{equation}
+\beta=-\alpha . \label{eq:ch02:beta-alpha}
+\end{equation}
+\begin{note}
+(S4) を使わなくても、定数 $k=\alpha+\beta$ は時間座標の定数倍 $t\to\ee^{-k}t$ で吸収できる（$\ee^{2\alpha}c^2\diff t^2$ の係数が $\ee^{-2k}$ 倍される）。(S4) は「$t$ を無限遠の静止観測者の固有時間にとる」という規格化の選択と言ってもよい。
+\end{note}
+
+\paragraph{手順2：(iii) を解く。}\eqref{eq:ch02:beta-alpha} を (iii) に代入すると $\ee^{2\alpha}(-2r\alpha'-1)+1=0$、すなわち
+\begin{equation}
+\dv{r}\left(r\,\ee^{2\alpha}\right)=1\quad\Longrightarrow\quad \ee^{2\alpha}=1-\frac{C}{r}
+\label{eq:ch02:solution}
+\end{equation}
+（$C$ は積分定数）。
+\begin{note}
+$\dv{r}(r\ee^{2\alpha})=\ee^{2\alpha}+2r\alpha'\ee^{2\alpha}=\ee^{2\alpha}(1+2r\alpha')$。(iii) は $\ee^{2\alpha}(1+2r\alpha')=1$ なので、これが $1$ に等しい。積分して $r\ee^{2\alpha}=r-C$。
+\end{note}
+
+\paragraph{手順3：残りの方程式の確認。}(i)(ii) も満たされている。
+\begin{note}
+$\beta=-\alpha$ のとき (ii) は $-(\alpha''+2\alpha'^2+2\alpha'/r)=0$。一方 $\dv[2]{r}(r\ee^{2\alpha})=2r\ee^{2\alpha}(\alpha''+2\alpha'^2+2\alpha'/r)$ なので（直接微分して確かめられる）、(ii) は $\dv[2]{r}(r\ee^{2\alpha})=0$ と同じで、\eqref{eq:ch02:solution} から成り立つ。(i) は $\beta=-\alpha$ のとき (ii) の $-1$ 倍に $\ee^{4\alpha}$ を掛けたもの。
+\textbf{なぜ方程式が余るのか}：未知関数2つに対して方程式が3つあるが、縮約ビアンキ恒等式 \eqref{eq:ch01:contracted-bianchi} のため独立ではない。
+\end{note}
+
+以上をまとめると、
+\begin{myres}{シュワルツシルト計量}{schwarzschild}
+仮定\ref{asm:schw}のもとで、真空のアインシュタイン方程式の解は
+\begin{equation}
+\boxed{\;\diff s^2=-\left(1-\frac{\rs}{r}\right)c^2\diff t^2+\left(1-\frac{\rs}{r}\right)^{-1}\diff r^2+r^2\left(\diff\theta^2+\sin^2\theta\,\diff\phi^2\right)\;}
+\label{eq:ch02:schwarzschild}
+\end{equation}
+で、積分定数 $C$ を $\rs$ と書いた。次節で $\rs=2GM/c^2$ と同定する（$M$ は中心物体の質量）。
+\end{myres}
+以後、
+\begin{equation}
+f(r)\equiv1-\frac{\rs}{r}=\ee^{2\alpha}=\ee^{-2\beta} \label{eq:ch02:f}
+\end{equation}
+と書く。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,xmin=0,xmax=6,ymin=-1.5,ymax=4,
+  xlabel={$r/\rs$},axis lines=middle,
+  xtick={1,2,3,4,5},ytick={-1,1,2,3},
+  every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west},
+  clip=true]
+  \addplot[very thick,blue,domain=0.25:6,samples=200] {1-1/x};
+  \addplot[very thick,red,domain=1.33:6,samples=200] {1/(1-1/x)};
+  \addplot[dashed,gray] coordinates {(1,-1.5) (1,4)};
+  \addplot[dotted,gray] coordinates {(0,1) (6,1)};
+  \node[blue] at (axis cs:4.6,0.55) {$-g_{00}=f(r)$};
+  \node[red] at (axis cs:2.3,2.8) {$g_{rr}=1/f(r)$};
+  \node[gray] at (axis cs:1.35,-1.2) {$r=\rs$};
+\end{axis}
+\end{tikzpicture}
+\caption{シュワルツシルト計量の成分。$r\to\infty$ で $1$ に近づき（仮定(S4)）、$r=\rs$ で $-g_{00}\to0$、$g_{rr}\to\infty$ となる。この振る舞いの意味は第6章で調べる。}
+\label{fig:ch02:metric}
+\end{figure}
+
+\paragraph{注意（適用範囲）。}
+\begin{itemize}
+  \item (S1) により、\eqref{eq:ch02:schwarzschild} が使えるのは真空の領域だけである。半径 $R_\star$ の星なら $r>R_\star$ でのみ成り立ち、内部では \eqref{eq:ch02:G00} などに物質を入れて別に解く必要がある。通常の星では $R_\star\gg\rs$（太陽では $R_\odot/\rs\approx2.4\times10^5$）。
+  \item $r=\rs$ では $g_{rr}$ が発散し、$r<\rs$ では $g_{00}>0$, $g_{rr}<0$ となって (S6) と段階3の符号の仮定が破れる。$r=\rs$ が本物の特異点かどうかは\S\ref{sec:ch03:tidal}で曲率を調べ、第6章で詳しく論じる。
+\end{itemize}
+
+%================================================
+\section{ニュートン極限と質量の同定}\label{sec:ch02:newton}
+%================================================
+
+\subsection{遠方での比較}
+$r\gg|C|$ では $\ee^{2\alpha}-1=-C/r$ が小さいので、仮定\ref{asm:newton}(N1)(N2) が成り立つ。\eqref{eq:ch01:g00Newton} と比べると
+\begin{equation}
+-g_{00}=1-\frac{C}{r}=1+\frac{2\Phi}{c^2}\quad\Longrightarrow\quad \Phi(r)=-\frac{Cc^2}{2r}.
+\end{equation}
+これが質量 $M$ の点の外側のニュートンポテンシャル $\Phi=-GM/r$ に一致するためには
+\begin{equation}
+\boxed{\;C=\rs=\frac{2GM}{c^2}\;} \label{eq:ch02:rs}
+\end{equation}
+である。$\rs$ を\term{シュワルツシルト半径}{Schwarzschild radius}と呼ぶ。
+
+\begin{myassm}{質量の意味}{mass}
+\eqref{eq:ch02:rs} の $M$ は、遠方（$r\gg\rs$）の試験粒子の運動から、ニュートン力学のつもりで読みとった中心物体の質量である。$M>0$ とする。
+\end{myassm}
+実際、円軌道の公転角速度 $\Omega=\diff\phi/\diff t$ はシュワルツシルト時空で\textbf{厳密に}
+\begin{equation}
+\Omega^2=\frac{GM}{r^3} \label{eq:ch02:kepler}
+\end{equation}
+を満たし、ケプラーの第3法則と同じ形になる（ただし $t$ は無限遠の時計で測った時間、$r$ は面積半径）。遠方の天文学者はこの関係から $M$ を決める。円軌道の詳しい解析は第4章で行う。
+\begin{note}
+赤道面 $\theta=\pi/2$ 上の円軌道（$r$ 一定）で、測地線方程式 \eqref{eq:ch01:geodesic} の $r$ 成分は $\ddot r=0$ なので
+$\Gamma^1{}_{00}(u^0)^2+\Gamma^1{}_{33}(u^3)^2=0$（$\Gamma^1{}_{01}$ は静的で0、$\Gamma^1{}_{11}\dot r^2=0$、$\Gamma^1{}_{22}\dot\theta^2=0$）。
+\eqref{eq:ch02:christoffel} に $\ee^{2\alpha}=\ee^{-2\beta}=f$ を入れると $\Gamma^1{}_{00}=\alpha' f^2=\frac12ff'$、$\Gamma^1{}_{33}=-rf$。よって $\frac12ff'(u^0)^2=rf(u^3)^2$。$u^0=c\,\diff t/\diff\tau$, $u^3=\diff\phi/\diff\tau$ なので
+$\Omega^2=(u^3/u^0)^2c^2=\frac{c^2f'}{2r}=\frac{c^2\rs}{2r^3}=\frac{GM}{r^3}$。
+\end{note}
+
+\subsection{代表的な値}
+\begin{table}[htbp]
+\centering
+\caption{シュワルツシルト半径の例（$\rs=2GM/c^2$、$\Msun=1.989\times10^{30}\,\mathrm{kg}$）。}
+\label{tab:ch02:rs}
+\begin{tabular}{lccc}
+\toprule
+天体 & 質量 & $\rs$ & 半径 \\
+\midrule
+地球 & $5.97\times10^{24}\,\mathrm{kg}$ & $8.87\,\mathrm{mm}$ & $6371\,\mathrm{km}$\\
+太陽 & $1\,\Msun$ & $2.95\,\mathrm{km}$ & $6.96\times10^5\,\mathrm{km}$\\
+中性子星（典型） & $1.4\,\Msun$ & $4.1\,\mathrm{km}$ & $\sim12\,\mathrm{km}$\\
+恒星質量ブラックホール & $10\,\Msun$ & $29.5\,\mathrm{km}$ & ---\\
+いて座 A$^*$ & $4.3\times10^6\,\Msun$ & $1.27\times10^{7}\,\mathrm{km}$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{note}
+$G\Msun/c^2=1.477\,\mathrm{km}$ を覚えておくと便利（付録\ref{app:C}）。地球：$GM_\oplus=3.986\times10^{14}\,\mathrm{m^3/s^2}$、$2GM_\oplus/c^2=2\times3.986\times10^{14}/(8.988\times10^{16})\,\mathrm{m}=8.87\times10^{-3}\,\mathrm{m}$。
+\end{note}
+
+\subsection{星の内部の質量との関係（補足）}
+星の内部（静的な完全流体）まで含めて考えると、$M$ の意味がもう少しはっきりする。\eqref{eq:ch02:G00} とアインシュタイン方程式 $G^0{}_0=\kappa T^0{}_0=-\kappa\rho c^2$ から
+\begin{equation}
+\ee^{-2\beta(r)}=1-\frac{2Gm(r)}{c^2r},\qquad m(r)\equiv\int_0^r4\pi r'^2\rho(r')\,\diff r'
+\label{eq:ch02:massfunction}
+\end{equation}
+が得られ、星の外側 $r>R_\star$ では $m(r)=m(R_\star)=M$ となって \eqref{eq:ch02:schwarzschild} の $g_{rr}$ に一致する。
+\begin{note}
+静的な流体では $u^\mu=(c\,\ee^{-\alpha},0,0,0)$、$u^0u_0=g_{00}(u^0)^2=-c^2$ より $T^0{}_0=(\rho+p/c^2)u^0u_0+p\,\delta^0{}_0=-(\rho c^2+p)+p=-\rho c^2$。よって $\frac{1}{r^2}\dv{r}[r(1-\ee^{-2\beta})]=\kappa\rho c^2=\frac{8\pi G}{c^2}\rho$。中心で $r(1-\ee^{-2\beta})\to0$（中心が正則）として積分すると $r(1-\ee^{-2\beta})=\frac{2G}{c^2}m(r)$。
+\end{note}
+ただし $4\pi r^2\diff r$ は固有体積 $4\pi r^2\ee^{\beta}\diff r$ ではないので、$M$ は「各部分の静止質量の和」とは一致しない。$\ee^\beta>1$ なので $M$ の方が小さく、その差が重力の結合エネルギーに相当する。
+
+%================================================
+\section{バーコフの定理}\label{sec:ch02:birkhoff}
+%================================================
+
+\begin{mythm}{バーコフの定理}{birkhoff}
+仮定\ref{asm:schw}の (S1)(S2)(S5)(S6) を満たす時空（静的であることは仮定しない）は、局所的にシュワルツシルト計量 \eqref{eq:ch02:schwarzschild} と一致する。とくに自動的に静的である。
+\end{mythm}
+
+\paragraph{証明。}時間に依存する計量 \eqref{eq:ch02:ansatz-t} と、\S\ref{sec:ch02:ricci}の結果を使う。
+\begin{enumerate}
+  \item $R_{01}=2\dot\beta/r=0$（\eqref{eq:ch02:R01}）より $\dot\beta=0$、すなわち $\beta=\beta(r)$。
+  \item $R_{22}=0$（\eqref{eq:ch02:R22}）は $r\alpha'=r\beta'-1+\ee^{2\beta}$ を与える。右辺は $t$ によらないので $\alpha'$ も $t$ によらず、
+  \[
+  \alpha(t,r)=\tilde\alpha(r)+\gamma(t)
+  \]
+  と書ける。
+  \item 時間座標を $\tilde t=\int\ee^{\gamma(t)}\diff t$ に取り替えると $\ee^{2\alpha}c^2\diff t^2=\ee^{2\tilde\alpha}c^2\diff\tilde t^2$ となり、計量は静的な形 \eqref{eq:ch02:ansatz} になる。
+  \item あとは\S\ref{sec:ch02:solve}と同じで、\eqref{eq:ch02:schwarzschild} を得る。\hfill$\square$
+\end{enumerate}
+\begin{note}
+手順1で $\dot\beta=0$ になると、\eqref{eq:ch02:R00}, \eqref{eq:ch02:R11} の時間微分の項 $\ddot\beta+\dot\beta^2-\dot\alpha\dot\beta$ もすべて消える。したがって手順3の後の方程式は静的な場合の (i)(ii)(iii) とまったく同じになる。手順2の積分「定数」$\gamma(t)$ が時間の目盛りの付け替えで消せる、というのが証明の要点。
+\end{note}
+
+\paragraph{帰結。}
+\begin{itemize}
+  \item 球対称に脈動・膨張・収縮する星でも、外側の時空は静的なシュワルツシルト時空のままである。したがって球対称な運動は重力波を出さない（電磁気学で球対称な電荷分布が電磁波を出さないのと同じ）。
+  \item 球対称に重力崩壊する星の外側もシュワルツシルト時空である。これが第6章でブラックホールの形成を議論するときの出発点になる。
+  \item 球対称な物質の殻の内側の空洞では、中心 $r=0$ が正則であるためには $M=0$ でなければならず（\S\ref{sec:ch03:tidal}で見るように $M\neq0$ なら $r\to0$ で曲率が発散する）、時空は平坦である。ニュートン力学の「球殻の内側では重力がない」という定理の一般相対論版である。
+  \item (S6) を「$\partial_\mu r$ が時間的」に置き換えても同様の議論ができ、$r<\rs$ の領域のシュワルツシルト計量が得られる。そこでは $r$ が時間の役割を果たし、計量は静的ではない（第6章）。
+\end{itemize}
